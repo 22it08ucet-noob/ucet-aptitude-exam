@@ -1,0 +1,2423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>UCET – Technical Aptitude Test</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+/* ============================================================
+   GOD LEVEL DESIGN SYSTEM — UCET v4
+   ============================================================ */
+:root{
+  --bg:#0B0F1A;
+  --bg2:#0d1120;
+  --bg3:#111827;
+  --surface:#111827;
+  --surface2:#1a2234;
+  --border:#1F2937;
+  --border2:#263044;
+  --accent:#00c2ff;
+  --accent2:#7b5cf5;
+  --accent3:#00e6a3;
+  --danger:#ff4d6d;
+  --warn:#facc15;
+  --success:#00e6a3;
+  --text:#E5E7EB;
+  --text2:#9CA3AF;
+  --text3:#6B7280;
+  --radius:12px;
+  --radius-sm:10px;
+  --radius-lg:16px;
+  --grad:linear-gradient(135deg,#00c2ff,#7b5cf5);
+  --grad-hover:linear-gradient(135deg,#00d4ff,#8f6fff);
+  --shadow:0 10px 30px rgba(0,0,0,0.4);
+  --shadow-glow:0 4px 20px rgba(123,92,245,0.3);
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+html,body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden;}
+
+/* ── BACKGROUND ── */
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 65% 55% at 15% 5%,rgba(0,194,255,0.06) 0%,transparent 65%),
+    radial-gradient(ellipse 55% 45% at 85% 85%,rgba(123,92,245,0.07) 0%,transparent 65%),
+    radial-gradient(ellipse 45% 35% at 65% 45%,rgba(0,230,163,0.04) 0%,transparent 55%);
+}
+body::after{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.012) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,0.012) 1px,transparent 1px);
+  background-size:44px 44px;
+}
+
+#app{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:1.5rem 1rem 3rem;}
+
+/* ── LOGO ── */
+.logo-wrap{text-align:center;padding:1.5rem 0 1rem;}
+.logo-wrap img{height:48px;object-fit:contain;filter:drop-shadow(0 0 24px rgba(0,194,255,0.35));}
+.logo-text{
+  font-family:'Syne',sans-serif;font-size:24px;font-weight:800;
+  background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  letter-spacing:0.5px;
+}
+.logo-sub{font-size:11px;color:var(--text3);letter-spacing:0.1em;text-transform:uppercase;margin-top:3px;}
+
+/* ── CARDS ── */
+.card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius-lg);
+  padding:1.5rem;
+  margin-bottom:1rem;
+  position:relative;overflow:hidden;
+  box-shadow:var(--shadow);
+  transition:border-color 0.25s,transform 0.25s,box-shadow 0.25s;
+}
+.card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(0,194,255,0.25),rgba(123,92,245,0.2),transparent);
+}
+.card:hover{border-color:var(--border2);transform:translateY(-2px);box-shadow:0 16px 40px rgba(0,0,0,0.5);}
+
+/* ── INPUTS ── */
+.inp-group{margin-bottom:1rem;}
+.lbl{font-size:11px;font-weight:600;color:var(--text3);letter-spacing:0.1em;text-transform:uppercase;display:block;margin-bottom:8px;}
+.inp{
+  width:100%;padding:13px 16px;
+  background:var(--bg3);
+  border:1px solid var(--border);
+  border-radius:var(--radius-sm);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;font-size:15px;
+  transition:all 0.25s;outline:none;
+}
+.inp:focus{
+  border-color:var(--accent2);
+  box-shadow:0 0 0 3px rgba(123,92,245,0.15),0 0 20px rgba(123,92,245,0.1);
+}
+.inp::placeholder{color:var(--text3);}
+.inp.error{border-color:var(--danger);box-shadow:0 0 0 3px rgba(255,77,109,0.12);}
+
+/* ── BUTTONS ── */
+.btn{
+  width:100%;padding:14px 24px;border:none;
+  border-radius:var(--radius-sm);
+  font-family:'DM Sans',sans-serif;font-size:15px;font-weight:600;
+  letter-spacing:0.3px;
+  cursor:pointer;transition:all 0.25s;
+  position:relative;overflow:hidden;
+}
+/* Ripple */
+.btn .ripple{
+  position:absolute;border-radius:50%;
+  background:rgba(255,255,255,0.25);
+  transform:scale(0);animation:rippleAnim 0.55s linear;
+  pointer-events:none;
+}
+@keyframes rippleAnim{to{transform:scale(4);opacity:0;}}
+
+.btn-primary{
+  background:var(--grad);color:#fff;
+  box-shadow:var(--shadow-glow);
+}
+.btn-primary:hover{
+  background:var(--grad-hover);
+  box-shadow:0 6px 30px rgba(123,92,245,0.45);
+  transform:scale(1.02);
+}
+.btn-primary:active{transform:scale(0.98);}
+
+.btn-secondary{
+  background:var(--surface2);color:var(--text2);
+  border:1px solid var(--border2);
+}
+.btn-secondary:hover{border-color:var(--accent2);color:var(--text);transform:scale(1.01);}
+.btn-secondary:active{transform:scale(0.98);}
+
+.btn-danger{
+  background:linear-gradient(135deg,var(--danger),#c0392b);
+  color:#fff;box-shadow:0 4px 20px rgba(255,77,109,0.3);
+}
+.btn-danger:hover{box-shadow:0 6px 28px rgba(255,77,109,0.45);transform:scale(1.02);}
+
+.btn-success{
+  background:linear-gradient(135deg,var(--success),#00b28a);
+  color:#000;font-weight:700;
+  box-shadow:0 4px 20px rgba(0,230,163,0.25);
+}
+.btn-success:hover{box-shadow:0 6px 28px rgba(0,230,163,0.4);transform:scale(1.02);}
+
+.btn-sm{padding:9px 18px;font-size:13px;width:auto;letter-spacing:0.2px;}
+
+/* ── ALERTS ── */
+.alert{padding:12px 16px;border-radius:var(--radius-sm);font-size:13px;line-height:1.65;margin-bottom:1rem;display:flex;gap:10px;align-items:flex-start;}
+.alert-warn{background:rgba(250,204,21,0.08);border:1px solid rgba(250,204,21,0.22);color:#fde68a;}
+.alert-danger{background:rgba(255,77,109,0.09);border:1px solid rgba(255,77,109,0.22);color:#fca5a5;}
+.alert-success{background:rgba(0,230,163,0.09);border:1px solid rgba(0,230,163,0.22);color:#6ee7b7;}
+
+/* ── PROGRESS BAR ── */
+.pbar-wrap{height:5px;background:var(--border);border-radius:3px;overflow:hidden;margin-bottom:1rem;}
+.pbar-fill{
+  height:100%;border-radius:3px;
+  background:var(--grad);
+  transition:width 1s linear,background 0.5s;
+  box-shadow:0 0 8px rgba(0,194,255,0.4);
+}
+
+/* ── QUESTION DOTS ── */
+.qdots{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:1rem;}
+.qdot{
+  width:9px;height:9px;border-radius:50%;
+  background:var(--border2);transition:all 0.3s;
+}
+.qdot.answered{background:var(--accent3);box-shadow:0 0 4px rgba(0,230,163,0.5);}
+.qdot.current{
+  background:transparent;
+  border:2px solid var(--accent2);
+  box-shadow:0 0 8px var(--accent2);
+  transform:scale(1.3);
+}
+
+/* ── OPTIONS ── */
+.opt-btn{
+  width:100%;text-align:left;padding:14px 18px;
+  margin-bottom:10px;
+  border:1px solid var(--border);
+  border-radius:var(--radius-sm);
+  background:var(--bg3);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;font-size:15px;
+  cursor:pointer;
+  display:flex;align-items:center;gap:14px;
+  transition:all 0.22s;
+  position:relative;overflow:hidden;
+}
+.opt-btn:hover{
+  border-color:var(--accent);
+  background:rgba(0,194,255,0.05);
+  transform:translateX(3px);
+  box-shadow:0 0 0 1px rgba(0,194,255,0.15);
+}
+.opt-btn.selected{
+  border-color:var(--accent2);
+  background:linear-gradient(135deg,rgba(0,194,255,0.1),rgba(123,92,245,0.15));
+  color:#fff;
+  box-shadow:0 0 0 1px rgba(123,92,245,0.3),0 4px 16px rgba(123,92,245,0.15);
+}
+.opt-btn.selected .opt-letter{
+  background:var(--grad);color:#fff;border-color:transparent;
+}
+.opt-btn.disabled{opacity:0.35;cursor:not-allowed;pointer-events:none;}
+.opt-letter{
+  width:30px;height:30px;border-radius:8px;
+  border:1px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;color:var(--text3);
+  flex-shrink:0;transition:all 0.22s;
+  font-family:'Syne',sans-serif;letter-spacing:0;
+}
+
+/* ── METRICS GRID ── */
+.metrics{display:grid;gap:10px;margin-bottom:1rem;}
+.metrics-2{grid-template-columns:repeat(2,1fr);}
+.metrics-3{grid-template-columns:repeat(3,1fr);}
+.metric-box{
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:var(--radius-sm);padding:1rem;text-align:center;
+  transition:border-color 0.2s,transform 0.2s;
+}
+.metric-box:hover{border-color:var(--border2);transform:translateY(-2px);}
+.metric-label{font-size:10px;color:var(--text3);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:6px;font-weight:600;}
+.metric-value{font-family:'Syne',sans-serif;font-size:24px;font-weight:700;letter-spacing:0.5px;}
+
+/* ── BADGES ── */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:0.04em;}
+.badge-easy{background:rgba(0,230,163,0.12);color:#00e6a3;}
+.badge-medium{background:rgba(250,204,21,0.12);color:#facc15;}
+.badge-hard{background:rgba(255,77,109,0.12);color:#ff4d6d;}
+.badge-clean{background:rgba(0,230,163,0.12);color:#00e6a3;}
+.badge-flagged{background:rgba(250,204,21,0.12);color:#facc15;}
+.badge-blocked{background:rgba(255,77,109,0.12);color:#ff4d6d;}
+.badge-completed{background:rgba(0,230,163,0.12);color:#00e6a3;}
+.badge-restricted{background:rgba(255,77,109,0.12);color:#ff4d6d;}
+
+/* ── CANDIDATE ROW ── */
+.candidate-row{
+  display:flex;align-items:center;gap:12px;
+  padding:14px 0;border-bottom:1px solid var(--border);
+  cursor:pointer;transition:all 0.2s;
+}
+.candidate-row:last-child{border-bottom:none;}
+.candidate-row:hover{padding-left:6px;}
+.candidate-row:hover .cname{color:var(--accent);}
+.crank{font-size:13px;color:var(--text3);width:22px;font-family:'Syne',sans-serif;font-weight:700;}
+.cname{flex:1;font-size:15px;font-weight:500;transition:color 0.2s;}
+.cscore{font-size:14px;font-weight:700;font-family:'Syne',sans-serif;min-width:42px;text-align:right;}
+.ctime{font-size:12px;color:var(--text3);}
+
+/* ── RESULT HERO ── */
+.result-hero{
+  background:linear-gradient(135deg,#080e1f,#0c1632,#0a1f35);
+  border:1px solid var(--border2);
+  border-radius:var(--radius-lg);
+  padding:2.75rem 1.5rem;
+  text-align:center;margin-bottom:1rem;
+  position:relative;overflow:hidden;
+  box-shadow:0 20px 60px rgba(0,0,0,0.6);
+}
+.result-hero::before{
+  content:'';position:absolute;top:-100px;right:-100px;width:280px;height:280px;
+  background:radial-gradient(circle,rgba(0,194,255,0.1) 0%,transparent 65%);border-radius:50%;
+}
+.result-hero::after{
+  content:'';position:absolute;bottom:-80px;left:-80px;width:220px;height:220px;
+  background:radial-gradient(circle,rgba(123,92,245,0.1) 0%,transparent 65%);border-radius:50%;
+}
+.result-pct{
+  font-family:'Syne',sans-serif;font-size:80px;font-weight:800;
+  background:linear-gradient(135deg,#00c2ff,#00e6a3);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  line-height:1;position:relative;z-index:1;letter-spacing:-2px;
+}
+.result-pct span{font-size:32px;font-weight:400;letter-spacing:0;}
+.result-name{font-size:12px;color:rgba(255,255,255,0.45);margin-bottom:8px;letter-spacing:0.08em;text-transform:uppercase;}
+.result-grade{
+  display:inline-block;margin-top:12px;padding:7px 22px;
+  border-radius:20px;font-size:13px;font-weight:600;
+  font-family:'Syne',sans-serif;letter-spacing:0.5px;
+  position:relative;z-index:1;
+}
+
+/* ── BLOCKED SCREEN ── */
+.blocked-screen{
+  background:linear-gradient(135deg,#ff4d6d,#7b5cf5);
+  border:none;
+  border-radius:var(--radius-lg);
+  padding:2.75rem;text-align:center;margin-bottom:1rem;
+  position:relative;overflow:hidden;
+  box-shadow:0 20px 60px rgba(255,77,109,0.3);
+}
+.blocked-screen::before{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(45deg,rgba(0,0,0,0.04) 0,rgba(0,0,0,0.04) 1px,transparent 1px,transparent 22px);
+}
+.blocked-icon{font-size:64px;margin-bottom:1rem;display:block;position:relative;z-index:1;}
+@keyframes pulseIcon{0%,100%{transform:scale(1) rotate(0deg);}50%{transform:scale(1.1) rotate(-3deg);}}
+.blocked-icon{animation:pulseIcon 1.8s ease-in-out infinite;}
+.blocked-title{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:#fff;margin-bottom:8px;position:relative;z-index:1;letter-spacing:0.5px;}
+.blocked-sub{font-size:14px;color:rgba(255,255,255,0.75);line-height:1.75;position:relative;z-index:1;}
+.blocked-stats{
+  display:inline-flex;gap:20px;
+  background:rgba(0,0,0,0.2);border:1px solid rgba(255,255,255,0.2);
+  border-radius:var(--radius-sm);padding:10px 20px;margin-top:1rem;
+  font-size:13px;color:rgba(255,255,255,0.9);position:relative;z-index:1;
+}
+
+/* ── LEVEL BAR ── */
+.level-bar-wrap{margin-bottom:14px;}
+.level-bar-bg{height:7px;background:var(--border);border-radius:4px;overflow:hidden;margin-top:6px;}
+.level-bar-fill{height:100%;border-radius:4px;transition:width 0.9s cubic-bezier(0.4,0,0.2,1);}
+
+/* ── INTEGRITY ROW ── */
+.integrity-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--border);}
+.integrity-row:last-child{border-bottom:none;}
+.integrity-label{font-size:14px;color:var(--text2);}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeIn{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+@keyframes slideUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.6;}}
+@keyframes ping{0%{transform:scale(1);opacity:1;}75%,100%{transform:scale(2.4);opacity:0;}}
+@keyframes feedSlideIn{from{opacity:0;transform:translateX(-22px);}to{opacity:1;transform:translateX(0);}}
+@keyframes shimmer{0%{background-position:-200% 0;}100%{background-position:200% 0;}}
+
+.fade-in{animation:fadeIn 0.4s cubic-bezier(0.4,0,0.2,1) forwards;}
+.slide-up{animation:slideUp 0.5s cubic-bezier(0.4,0,0.2,1) forwards;}
+
+/* ── TIMER ── */
+.timer-display{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;transition:color 0.3s;letter-spacing:0.5px;}
+.timer-warn{color:var(--warn);}
+.timer-critical{color:var(--danger);animation:pulse 0.8s ease-in-out infinite;}
+
+/* ── SECTION HEADER ── */
+.section-header{margin-bottom:1.25rem;}
+.section-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;letter-spacing:0.5px;}
+.section-sub{font-size:13px;color:var(--text3);margin-top:4px;}
+
+/* ── BACK LINK ── */
+.back-link{font-size:13px;color:var(--text3);cursor:pointer;display:inline-flex;align-items:center;gap:6px;margin-bottom:1rem;transition:all 0.2s;}
+.back-link:hover{color:var(--accent);transform:translateX(-3px);}
+
+/* ── RESTRICTED ROW ── */
+.restricted-row{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--border);}
+.restricted-row:last-child{border-bottom:none;}
+
+/* ── CHIPS ── */
+.chip{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;}
+.chip-red{background:rgba(255,77,109,0.15);color:var(--danger);}
+.chip-green{background:rgba(0,230,163,0.12);color:var(--success);}
+.chip-blue{background:rgba(0,194,255,0.12);color:var(--accent);}
+
+/* ── LIVE DOT ── */
+.live-dot-wrap{position:relative;width:10px;height:10px;flex-shrink:0;}
+.live-dot{width:10px;height:10px;border-radius:50%;background:var(--accent3);display:block;}
+.live-dot-ping{position:absolute;inset:0;border-radius:50%;background:var(--accent3);animation:ping 1.4s ease-in-out infinite;}
+
+/* ── FEED CARD ── */
+.feed-card{
+  display:flex;align-items:center;gap:12px;
+  padding:14px 16px;
+  border-radius:var(--radius-sm);
+  background:var(--bg3);
+  border:1px solid var(--border);
+  margin-bottom:8px;
+  animation:feedSlideIn 0.4s ease forwards;
+  position:relative;overflow:hidden;
+  transition:border-color 0.22s,transform 0.22s,box-shadow 0.22s;
+  cursor:pointer;
+}
+.feed-card:hover{
+  border-color:rgba(0,194,255,0.35);
+  transform:translateY(-2px);
+  box-shadow:0 8px 24px rgba(0,0,0,0.4);
+}
+.feed-card::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--grad);border-radius:3px 0 0 3px;
+}
+.feed-rank{
+  font-family:'Syne',sans-serif;font-size:11px;font-weight:800;
+  width:24px;height:24px;border-radius:7px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.feed-rank-1{background:linear-gradient(135deg,#FFD700,#FFA500);color:#000;}
+.feed-rank-2{background:linear-gradient(135deg,#C0C0C0,#A8A8A8);color:#000;}
+.feed-rank-3{background:linear-gradient(135deg,#CD7F32,#A0522D);color:#fff;}
+.feed-rank-n{background:var(--surface2);color:var(--text3);}
+.feed-score-bar-bg{height:3px;background:var(--border);border-radius:2px;margin-top:6px;overflow:hidden;}
+.feed-score-bar{height:100%;border-radius:2px;transition:width 1s cubic-bezier(0.4,0,0.2,1);}
+.feed-new-badge{
+  font-size:9px;font-weight:700;
+  background:linear-gradient(135deg,var(--accent3),#00b28a);
+  color:#000;padding:2px 8px;border-radius:10px;
+  letter-spacing:0.05em;text-transform:uppercase;
+  animation:pulse 1.5s ease infinite;
+}
+
+/* ── NAV TABS ── */
+.nav-tabs{
+  display:flex;gap:2px;
+  background:var(--bg3);
+  border:1px solid var(--border);
+  border-radius:var(--radius-sm);
+  padding:4px;margin-bottom:1.25rem;
+}
+.nav-tab{
+  flex:1;padding:9px 6px;border:none;background:transparent;
+  color:var(--text3);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;
+  cursor:pointer;border-radius:8px;transition:all 0.22s;letter-spacing:0.2px;
+}
+.nav-tab.active{
+  background:var(--grad);color:#fff;
+  box-shadow:0 2px 12px rgba(123,92,245,0.35);
+}
+.nav-tab:not(.active):hover{color:var(--text);background:var(--surface2);}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px;}
+::-webkit-scrollbar-thumb:hover{background:var(--accent2);}
+
+/* ── MISC ── */
+.err-text{font-size:12px;color:var(--danger);margin-top:6px;}
+.del-btn{
+  background:rgba(255,77,109,0.1);border:1px solid rgba(255,77,109,0.2);
+  color:var(--danger);padding:6px 12px;border-radius:7px;
+  font-size:12px;font-weight:600;cursor:pointer;transition:all 0.2s;
+  font-family:'DM Sans',sans-serif;
+}
+.del-btn:hover{background:rgba(255,77,109,0.22);transform:scale(1.04);}
+.confetti-row{display:flex;justify-content:center;gap:8px;font-size:22px;margin-bottom:14px;animation:fadeIn 0.6s ease;}
+.time-expired-banner{
+  background:rgba(255,77,109,0.1);border:1px solid rgba(255,77,109,0.28);
+  border-radius:var(--radius-sm);padding:12px 16px;
+  text-align:center;font-size:14px;font-weight:600;
+  color:var(--danger);margin-bottom:1rem;
+  animation:pulse 1.5s ease-in-out infinite;
+}
+.info-chip{
+  font-size:11px;background:rgba(0,194,255,0.08);
+  border:1px solid rgba(0,194,255,0.15);color:var(--accent);
+  padding:3px 8px;border-radius:4px;display:inline-block;margin-top:4px;
+}
+.divider{border:none;border-top:1px solid var(--border);margin:1.25rem 0;}
+
+/* ── ACTIVE SESSIONS ── */
+.active-session-card{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 14px;border-radius:var(--radius-sm);
+  background:linear-gradient(135deg,rgba(0,194,255,0.05),rgba(123,92,245,0.05));
+  border:1px solid rgba(0,194,255,0.2);
+  margin-bottom:8px;
+  animation:feedSlideIn 0.35s ease forwards;
+  position:relative;overflow:hidden;
+}
+.active-session-card::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:linear-gradient(180deg,var(--accent),var(--accent2));border-radius:3px 0 0 3px;
+}
+.active-pulse{width:10px;height:10px;border-radius:50%;background:#00e6a3;flex-shrink:0;position:relative;}
+.active-pulse::after{content:'';position:absolute;inset:-3px;border-radius:50%;border:2px solid #00e6a3;animation:ping 1.2s ease-in-out infinite;}
+.session-elapsed{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--accent);min-width:42px;text-align:right;}
+
+/* ── PRINT BUTTON ── */
+.print-btn{
+  background:linear-gradient(135deg,#1a6b3c,#00875a);
+  color:#fff;border:none;padding:10px 18px;border-radius:var(--radius-sm);
+  font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;
+  cursor:pointer;display:inline-flex;align-items:center;gap:7px;
+  transition:all 0.22s;box-shadow:0 4px 14px rgba(0,135,90,0.3);
+  width:100%;justify-content:center;margin-top:10px;
+}
+.print-btn:hover{box-shadow:0 6px 20px rgba(0,135,90,0.45);transform:scale(1.02);}
+
+/* ── LEADERBOARD REFRESH ── */
+.lb-refresh-bar{
+  height:2px;background:var(--border);border-radius:2px;overflow:hidden;margin-bottom:10px;
+}
+.lb-refresh-fill{
+  height:100%;background:linear-gradient(90deg,var(--accent3),var(--accent));
+  border-radius:2px;
+  transition:width 0.2s linear;
+}
+@keyframes lbPulse{0%,100%{opacity:1;}50%{opacity:0.5;}}
+.lb-auto-badge{
+  font-size:10px;background:rgba(0,230,163,0.1);border:1px solid rgba(0,230,163,0.25);
+  color:var(--accent3);padding:2px 8px;border-radius:20px;
+  display:inline-flex;align-items:center;gap:5px;
+  animation:lbPulse 2s ease-in-out infinite;
+}
+
+@media print {
+  body { background: #fff !important; }
+  #app > * { display: none !important; }
+  #printArea { display: block !important; }
+}
+#printArea { display: none; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+// ============================================================
+// 300 QUESTIONS BANK
+// ============================================================
+const ALL_QUESTIONS = [
+// ---- EASY (100 questions) ----
+{id:1,level:'easy',topic:'math',q:'A train travels at 60 km/h for 2.5 hours. How far does it travel?',opts:['120 km','150 km','160 km','180 km'],ans:1},
+{id:2,level:'easy',topic:'pattern',q:'What comes next: 2, 4, 8, 16, ?',opts:['24','32','28','30'],ans:1},
+{id:3,level:'easy',topic:'math',q:'A shop buys for ₹80 and sells for ₹100. Profit percentage?',opts:['20%','25%','15%','30%'],ans:1},
+{id:4,level:'easy',topic:'reasoning',q:'Find the odd one out: Apple, Mango, Carrot, Banana',opts:['Apple','Mango','Carrot','Banana'],ans:2},
+{id:5,level:'easy',topic:'math',q:'What is 15% of 200?',opts:['25','30','35','40'],ans:1},
+{id:6,level:'easy',topic:'coding',q:'What does CPU stand for?',opts:['Central Processing Unit','Computer Personal Unit','Central Program Utility','Core Processing Unit'],ans:0},
+{id:7,level:'easy',topic:'math',q:'What is the square root of 144?',opts:['11','12','13','14'],ans:1},
+{id:8,level:'easy',topic:'reasoning',q:'If 1 dozen = 12, how many items are in 4 dozen?',opts:['36','40','48','52'],ans:2},
+{id:9,level:'easy',topic:'math',q:'A rectangle has length 10 cm and width 5 cm. Area?',opts:['30 cm²','40 cm²','50 cm²','60 cm²'],ans:2},
+{id:10,level:'easy',topic:'coding',q:'Which of these is a programming language?',opts:['HTML','HTTP','Python','JSON'],ans:2},
+{id:11,level:'easy',topic:'math',q:'15 × 4 + 10 ÷ 2 = ?',opts:['55','65','70','75'],ans:1},
+{id:12,level:'easy',topic:'pattern',q:'Complete: 3, 6, 12, 24, ?',opts:['36','42','48','54'],ans:2},
+{id:13,level:'easy',topic:'reasoning',q:'Doctor is to Hospital as Teacher is to?',opts:['Office','School','Library','Book'],ans:1},
+{id:14,level:'easy',topic:'math',q:'Simple interest on ₹1000 at 10% for 2 years?',opts:['₹100','₹150','₹200','₹250'],ans:2},
+{id:15,level:'easy',topic:'coding',q:'What symbol is used for single-line comments in Python?',opts:['//','/*','#','--'],ans:2},
+{id:16,level:'easy',topic:'math',q:'What is 20% of 500?',opts:['80','90','100','110'],ans:2},
+{id:17,level:'easy',topic:'reasoning',q:'If CAT = 24, what is DOG = ?',opts:['22','26','28','24'],ans:1},
+{id:18,level:'easy',topic:'math',q:'A clock shows 3:15. What angle do the hands make?',opts:['0°','7.5°','15°','22.5°'],ans:1},
+{id:19,level:'easy',topic:'coding',q:'How many bits are in 1 byte?',opts:['4','8','16','32'],ans:1},
+{id:20,level:'easy',topic:'pattern',q:'Next term: 1, 4, 9, 16, 25, ?',opts:['30','35','36','40'],ans:2},
+{id:21,level:'easy',topic:'math',q:'If a = 5, b = 3, what is a² + b²?',opts:['28','30','34','40'],ans:2},
+{id:22,level:'easy',topic:'reasoning',q:'Fish : Water :: Bird : ?',opts:['Sky','Tree','Nest','Air'],ans:0},
+{id:23,level:'easy',topic:'math',q:'A car travels 180 km in 3 hours. Average speed?',opts:['55 km/h','60 km/h','65 km/h','70 km/h'],ans:1},
+{id:24,level:'easy',topic:'coding',q:'Which is NOT a web browser?',opts:['Chrome','Firefox','Python','Safari'],ans:2},
+{id:25,level:'easy',topic:'math',q:'₹500 split equally among 4 people. Each gets?',opts:['₹100','₹115','₹125','₹130'],ans:2},
+{id:26,level:'easy',topic:'pattern',q:'2, 5, 10, 17, 26, ?',opts:['35','37','38','40'],ans:1},
+{id:27,level:'easy',topic:'reasoning',q:'In a row of 20 students, Raju is 8th from left. Position from right?',opts:['11th','12th','13th','14th'],ans:2},
+{id:28,level:'easy',topic:'math',q:'Cost of 12 pens at ₹8 each?',opts:['₹84','₹90','₹96','₹102'],ans:2},
+{id:29,level:'easy',topic:'coding',q:'What is RAM?',opts:['Read Access Memory','Random Access Memory','Read And Modify','Runtime Access Mode'],ans:1},
+{id:30,level:'easy',topic:'math',q:'LCM of 4 and 6?',opts:['12','18','24','36'],ans:0},
+{id:31,level:'easy',topic:'reasoning',q:'Odd one out: Rose, Lotus, Lily, Mango',opts:['Rose','Lotus','Lily','Mango'],ans:3},
+{id:32,level:'easy',topic:'math',q:'What is 3/4 of 200?',opts:['130','140','150','160'],ans:2},
+{id:33,level:'easy',topic:'pattern',q:'Fill: MON, WED, FRI, ?',opts:['SAT','SUN','TUE','THU'],ans:1},
+{id:34,level:'easy',topic:'coding',q:'HTML stands for?',opts:['Hyper Text Markup Language','High Tech Modern Language','Home Tool Markup Language','Hyper Transfer Meta Language'],ans:0},
+{id:35,level:'easy',topic:'math',q:'Perimeter of a square with side 7 cm?',opts:['21 cm','28 cm','35 cm','42 cm'],ans:1},
+{id:36,level:'easy',topic:'reasoning',q:'Complete: ACE, BDF, CEG, ?',opts:['DFH','EGI','EFG','FGH'],ans:0},
+{id:37,level:'easy',topic:'math',q:'Discount of 20% on ₹250. Final price?',opts:['₹180','₹190','₹200','₹210'],ans:2},
+{id:38,level:'easy',topic:'coding',q:'Which of these is an input device?',opts:['Monitor','Printer','Keyboard','Speaker'],ans:2},
+{id:39,level:'easy',topic:'math',q:'Mean of 4, 8, 12, 16, 20?',opts:['10','12','14','16'],ans:1},
+{id:40,level:'easy',topic:'reasoning',q:'If BOOK is coded as 2-15-15-11, then PEN = ?',opts:['16-5-14','15-4-13','17-6-15','14-4-13'],ans:0},
+{id:41,level:'easy',topic:'math',q:'HCF of 24 and 36?',opts:['6','8','12','18'],ans:2},
+{id:42,level:'easy',topic:'pattern',q:'7, 14, 28, 56, ?',opts:['84','98','112','126'],ans:2},
+{id:43,level:'easy',topic:'coding',q:'Which symbol ends a statement in C/C++?',opts:[',','.','!',';'],ans:3},
+{id:44,level:'easy',topic:'math',q:'Speed of 90 km in 1.5 hours?',opts:['55 km/h','60 km/h','65 km/h','70 km/h'],ans:1},
+{id:45,level:'easy',topic:'reasoning',q:'8 : 64 :: 9 : ?',opts:['81','72','90','100'],ans:0},
+{id:46,level:'easy',topic:'math',q:'What fraction of 60 is 15?',opts:['1/3','1/4','1/5','1/6'],ans:1},
+{id:47,level:'easy',topic:'coding',q:'What does CSS stand for?',opts:['Computer Style Sheets','Cascading Style Sheets','Creative Style Syntax','Coded Style System'],ans:1},
+{id:48,level:'easy',topic:'math',q:'₹200 at 5% SI for 3 years. Interest = ?',opts:['₹20','₹25','₹30','₹35'],ans:2},
+{id:49,level:'easy',topic:'pattern',q:'Next: 100, 90, 81, 73, 66, ?',opts:['58','59','60','61'],ans:2},
+{id:50,level:'easy',topic:'reasoning',q:'Pen : Write :: Knife : ?',opts:['Cut','Sharp','Metal','Cook'],ans:0},
+{id:51,level:'easy',topic:'math',q:'If x + 5 = 12, then x = ?',opts:['6','7','8','9'],ans:1},
+{id:52,level:'easy',topic:'coding',q:'Which is an operating system?',opts:['Excel','Word','Linux','Java'],ans:2},
+{id:53,level:'easy',topic:'math',q:'Triangle with base 10 and height 6. Area?',opts:['25 sq units','28 sq units','30 sq units','35 sq units'],ans:2},
+{id:54,level:'easy',topic:'reasoning',q:'How many days in a leap year?',opts:['364','365','366','367'],ans:2},
+{id:55,level:'easy',topic:'pattern',q:'A1Z26: C = ?',opts:['2','3','4','5'],ans:1},
+{id:56,level:'easy',topic:'math',q:'Which is largest: 2/3, 3/4, 5/8, 7/12?',opts:['2/3','3/4','5/8','7/12'],ans:1},
+{id:57,level:'easy',topic:'coding',q:'A URL usually starts with?',opts:['ftp://','smtp://','http://','pop3://'],ans:2},
+{id:58,level:'easy',topic:'math',q:'If 40% of x = 80, then x = ?',opts:['160','180','200','220'],ans:2},
+{id:59,level:'easy',topic:'reasoning',q:'January has 31 days. How many months have 30 days?',opts:['3','4','5','6'],ans:1},
+{id:60,level:'easy',topic:'pattern',q:'Fill blank: 1, 3, 7, 15, 31, ?',opts:['55','61','63','65'],ans:2},
+{id:61,level:'easy',topic:'math',q:'What is 2⁵?',opts:['16','24','32','64'],ans:2},
+{id:62,level:'easy',topic:'coding',q:'Which file extension is for Python scripts?',opts:['.pt','.py','.pyt','.pys'],ans:1},
+{id:63,level:'easy',topic:'reasoning',q:'If 6 workers do a job in 4 days, 3 workers take?',opts:['6 days','7 days','8 days','9 days'],ans:2},
+{id:64,level:'easy',topic:'math',q:'Volume of a cube with side 3 cm?',opts:['9 cm³','18 cm³','27 cm³','36 cm³'],ans:2},
+{id:65,level:'easy',topic:'pattern',q:'O, T, T, F, F, S, S, E, ?',opts:['N','T','O','E'],ans:0},
+{id:66,level:'easy',topic:'math',q:'Prime numbers between 10 and 20?',opts:['2','3','4','5'],ans:1},
+{id:67,level:'easy',topic:'coding',q:'Which operator checks equality in Python?',opts:['=','==','===','!='],ans:1},
+{id:68,level:'easy',topic:'reasoning',q:'If Monday is 3 days after Thursday, then Tuesday is how many days after?',opts:['2','3','4','5'],ans:2},
+{id:69,level:'easy',topic:'math',q:'Ratio of 25 to 75?',opts:['1:2','1:3','1:4','2:3'],ans:1},
+{id:70,level:'easy',topic:'pattern',q:'2, 3, 5, 7, 11, 13, ?',opts:['15','17','19','21'],ans:1},
+{id:71,level:'easy',topic:'math',q:'If angle A = 60° and angle B = 90°, angle C = ?',opts:['20°','25°','30°','35°'],ans:2},
+{id:72,level:'easy',topic:'coding',q:'Which is NOT a data type in Python?',opts:['int','char','float','str'],ans:1},
+{id:73,level:'easy',topic:'reasoning',q:'All roses are flowers. Some flowers fade. So:',opts:['All roses fade','Some roses may fade','Roses never fade','None of the above'],ans:1},
+{id:74,level:'easy',topic:'math',q:'Cost price ₹400, selling price ₹350. Loss %?',opts:['10.5%','12.5%','15%','20%'],ans:1},
+{id:75,level:'easy',topic:'pattern',q:'Z, Y, X, W, V, ?',opts:['T','U','S','R'],ans:1},
+{id:76,level:'easy',topic:'math',q:'Circumference of circle with radius 7? (π=22/7)',opts:['22','44','66','88'],ans:1},
+{id:77,level:'easy',topic:'coding',q:'Which HTML tag is used for a hyperlink?',opts:['<link>','<a>','<href>','<url>'],ans:1},
+{id:78,level:'easy',topic:'reasoning',q:'KING is to QUEEN as UNCLE is to?',opts:['Nephew','Niece','Aunt','Son'],ans:2},
+{id:79,level:'easy',topic:'math',q:'If 5x = 35, then x = ?',opts:['5','6','7','8'],ans:2},
+{id:80,level:'easy',topic:'pattern',q:'11, 22, 33, 44, ?',opts:['45','50','55','60'],ans:2},
+{id:81,level:'easy',topic:'math',q:'Average of 10, 20, 30, 40, 50?',opts:['25','28','30','35'],ans:2},
+{id:82,level:'easy',topic:'coding',q:'What does GHz measure in a processor?',opts:['Memory','Speed','Storage','Power'],ans:1},
+{id:83,level:'easy',topic:'reasoning',q:'3 friends share ₹450. How much each?',opts:['₹130','₹145','₹150','₹165'],ans:2},
+{id:84,level:'easy',topic:'math',q:'Sum of angles in a triangle?',opts:['90°','120°','180°','360°'],ans:2},
+{id:85,level:'easy',topic:'pattern',q:'1, 1, 2, 3, 5, 8, ?',opts:['11','12','13','14'],ans:2},
+{id:86,level:'easy',topic:'coding',q:'Which loop runs at least once?',opts:['for','while','do-while','foreach'],ans:2},
+{id:87,level:'easy',topic:'math',q:'Price after 10% increase on ₹1000?',opts:['₹1050','₹1080','₹1100','₹1150'],ans:2},
+{id:88,level:'easy',topic:'reasoning',q:'Sun rises in East. If you face South, East is on your?',opts:['Left','Right','Front','Behind'],ans:0},
+{id:89,level:'easy',topic:'math',q:'What is 5! (5 factorial)?',opts:['60','100','120','150'],ans:2},
+{id:90,level:'easy',topic:'pattern',q:'AZ, BY, CX, DW, ?',opts:['EF','EV','FV','FU'],ans:1},
+{id:91,level:'easy',topic:'math',q:'A bag has 3 red, 2 blue balls. Probability of picking red?',opts:['1/5','2/5','3/5','4/5'],ans:2},
+{id:92,level:'easy',topic:'coding',q:'Which is used to store key-value pairs in Python?',opts:['List','Tuple','Set','Dictionary'],ans:3},
+{id:93,level:'easy',topic:'reasoning',q:'Marathon is to running as regatta is to?',opts:['Cycling','Sailing','Swimming','Wrestling'],ans:1},
+{id:94,level:'easy',topic:'math',q:'What is 0.25 as a fraction?',opts:['1/5','1/4','1/3','1/2'],ans:1},
+{id:95,level:'easy',topic:'pattern',q:'1, 8, 27, 64, ?',opts:['100','121','125','128'],ans:2},
+{id:96,level:'easy',topic:'coding',q:'Which tag makes text bold in HTML?',opts:['<i>','<em>','<b>','<u>'],ans:2},
+{id:97,level:'easy',topic:'math',q:'Distance if speed=50 km/h and time=2.5 hrs?',opts:['100 km','115 km','125 km','150 km'],ans:2},
+{id:98,level:'easy',topic:'reasoning',q:'Mango : Fruit :: Potato : ?',opts:['Seed','Root','Vegetable','Leaf'],ans:2},
+{id:99,level:'easy',topic:'math',q:'What is the value of √256?',opts:['14','15','16','17'],ans:2},
+{id:100,level:'easy',topic:'pattern',q:'4, 16, 36, 64, ?',opts:['80','90','100','110'],ans:2},
+
+// ---- MEDIUM (100 questions) ----
+{id:101,level:'medium',topic:'math',q:'A pipe fills a tank in 6 hrs, another empties in 8 hrs. Fill time if both open?',opts:['24 hrs','20 hrs','18 hrs','16 hrs'],ans:0},
+{id:102,level:'medium',topic:'coding',q:'Time complexity of binary search?',opts:['O(n)','O(n²)','O(log n)','O(1)'],ans:2},
+{id:103,level:'medium',topic:'reasoning',q:'All Blobs are Globs. Some Globs are Slobs. Therefore:',opts:['All Blobs are Slobs','Some Blobs may be Slobs','No Blobs are Slobs','All Slobs are Blobs'],ans:1},
+{id:104,level:'medium',topic:'math',q:'Boat: 30 km upstream in 3 hrs, downstream in 2 hrs. Speed in still water?',opts:['10 km/h','12 km/h','12.5 km/h','15 km/h'],ans:2},
+{id:105,level:'medium',topic:'coding',q:'Which data structure uses LIFO order?',opts:['Queue','Stack','Tree','Heap'],ans:1},
+{id:106,level:'medium',topic:'math',q:'Two numbers ratio 3:5. LCM is 75. Smaller number?',opts:['9','15','25','45'],ans:1},
+{id:107,level:'medium',topic:'math',q:'Average of first 10 odd numbers?',opts:['9','10','11','12'],ans:1},
+{id:108,level:'medium',topic:'coding',q:'Which sorting algorithm has best case O(n)?',opts:['Quick Sort','Selection Sort','Insertion Sort','Merge Sort'],ans:2},
+{id:109,level:'medium',topic:'reasoning',q:'ABCD : ZYXW :: EFGH : ?',opts:['VUTS','TUVW','UVTS','TSVU'],ans:0},
+{id:110,level:'medium',topic:'math',q:'Compound interest on ₹1000 at 10% for 2 years?',opts:['₹200','₹205','₹210','₹215'],ans:2},
+{id:111,level:'medium',topic:'coding',q:'What is polymorphism in OOP?',opts:['Multiple inheritance','Same method, different behavior','Hiding data','Creating objects'],ans:1},
+{id:112,level:'medium',topic:'math',q:'A cistern can be filled in 4 hours but leaks in 8 hours. Fill time?',opts:['6 hrs','8 hrs','10 hrs','12 hrs'],ans:1},
+{id:113,level:'medium',topic:'reasoning',q:'6 people sit in a circle. Number of arrangements?',opts:['120','360','720','1440'],ans:0},
+{id:114,level:'medium',topic:'math',q:'Train 150m long at 36 km/h crosses a pole in?',opts:['10s','15s','20s','25s'],ans:1},
+{id:115,level:'medium',topic:'coding',q:'What is the purpose of a primary key in a database?',opts:['Sort records','Uniquely identify each record','Speed up queries','Join tables'],ans:1},
+{id:116,level:'medium',topic:'math',q:'If P(A) = 0.4 and P(B) = 0.3 (independent), P(A and B)?',opts:['0.07','0.12','0.15','0.70'],ans:1},
+{id:117,level:'medium',topic:'coding',q:'What does DRY stand for in coding?',opts:["Don't Repeat Yourself","Do Refactor Yourself","Data Return Yield","Dynamic Runtime Yes"],ans:0},
+{id:118,level:'medium',topic:'math',q:'Worker A does job in 10 days, B in 15 days. Together?',opts:['5 days','6 days','7 days','8 days'],ans:1},
+{id:119,level:'medium',topic:'reasoning',q:'If the day before yesterday was Saturday, today is?',opts:['Sunday','Monday','Tuesday','Wednesday'],ans:1},
+{id:120,level:'medium',topic:'coding',q:'What does SQL stand for?',opts:['Structured Query Language','Sequential Query Logic','System Query Layer','Stored Query List'],ans:0},
+{id:121,level:'medium',topic:'math',q:'Marked price ₹500, discount 20%, profit 25%. Cost price?',opts:['₹280','₹300','₹320','₹340'],ans:2},
+{id:122,level:'medium',topic:'coding',q:'Which data structure is best for implementing a priority queue?',opts:['Stack','Array','Heap','Linked List'],ans:2},
+{id:123,level:'medium',topic:'reasoning',q:'5 consecutive odd numbers sum = 75. Largest?',opts:['15','17','19','21'],ans:2},
+{id:124,level:'medium',topic:'math',q:'At what % SI does money double in 8 years?',opts:['10%','12%','12.5%','15%'],ans:2},
+{id:125,level:'medium',topic:'coding',q:'Recursion requires a __ to stop infinite calls.',opts:['Loop','Base case','Return type','Parameter'],ans:1},
+{id:126,level:'medium',topic:'math',q:'Sum of interior angles of a hexagon?',opts:['540°','600°','720°','900°'],ans:2},
+{id:127,level:'medium',topic:'coding',q:'Which HTTP method is used to send data to a server?',opts:['GET','DELETE','POST','PUT'],ans:2},
+{id:128,level:'medium',topic:'reasoning',q:'P is older than Q. Q is older than R. S is older than P. Youngest?',opts:['P','Q','R','S'],ans:2},
+{id:129,level:'medium',topic:'math',q:'Speed of stream = 3 km/h. Boat upstream 12 km/h. Speed in still water?',opts:['12 km/h','13 km/h','14 km/h','15 km/h'],ans:3},
+{id:130,level:'medium',topic:'coding',q:'What is encapsulation in OOP?',opts:['Multiple inheritance','Wrapping data and methods together','Creating child classes','Overriding methods'],ans:1},
+{id:131,level:'medium',topic:'math',q:'If sin θ = 3/5, then cos θ = ?',opts:['3/4','4/5','5/3','3/5'],ans:1},
+{id:132,level:'medium',topic:'coding',q:'Which keyword is used for inheritance in Java?',opts:['inherits','implements','extends','derives'],ans:2},
+{id:133,level:'medium',topic:'reasoning',q:'A is father of C. B is mother of D. C and D are siblings. A and B are?',opts:['Cousins','Married couple','Siblings','Unrelated'],ans:1},
+{id:134,level:'medium',topic:'math',q:'Probability of getting sum 7 with two dice?',opts:['1/6','5/36','1/8','7/36'],ans:0},
+{id:135,level:'medium',topic:'coding',q:'What does API stand for?',opts:['Application Programming Interface','Applied Program Integration','Automated Process Interface','Active Protocol Instruction'],ans:0},
+{id:136,level:'medium',topic:'math',q:'Train 200m at 72 km/h crosses 300m bridge in?',opts:['20s','25s','30s','35s'],ans:1},
+{id:137,level:'medium',topic:'coding',q:'NaN in JavaScript means?',opts:['Null And Nothing','Not a Number','Negative and None','No Available Node'],ans:1},
+{id:138,level:'medium',topic:'reasoning',q:'Arrange: Teacher, Student, Exam, Result, Admission',opts:['Admission→Student→Teacher→Exam→Result','Teacher→Student→Exam→Result→Admission','Admission→Teacher→Student→Exam→Result','Student→Admission→Teacher→Exam→Result'],ans:0},
+{id:139,level:'medium',topic:'math',q:'If a:b = 2:3 and b:c = 4:5, then a:c = ?',opts:['6:10','7:10','8:15','10:15'],ans:2},
+{id:140,level:'medium',topic:'coding',q:'Which is NOT a JavaScript framework?',opts:['React','Vue','Django','Angular'],ans:2},
+{id:141,level:'medium',topic:'math',q:'At 8% per annum CI, ₹10000 becomes how much in 2 years?',opts:['₹11600','₹11664','₹11700','₹12000'],ans:1},
+{id:142,level:'medium',topic:'reasoning',q:'Maze : Puzzle :: Sonnet : ?',opts:['Poetry','Rhyme','Music','Novel'],ans:0},
+{id:143,level:'medium',topic:'math',q:'Two trains 200m and 150m moving towards each other at 50 and 40 km/h. Time to cross?',opts:['13.5s','14.0s','15.4s','16s'],ans:0},
+{id:144,level:'medium',topic:'coding',q:'Time complexity of bubble sort in worst case?',opts:['O(n)','O(n log n)','O(n²)','O(log n)'],ans:2},
+{id:145,level:'medium',topic:'reasoning',q:'Find missing: 2, 6, 12, 20, 30, ?',opts:['40','42','44','46'],ans:1},
+{id:146,level:'medium',topic:'math',q:'Volume of cylinder r=7, h=10? (π=22/7)',opts:['1250','1450','1540','1600'],ans:2},
+{id:147,level:'medium',topic:'coding',q:'Which protocol is used for sending emails?',opts:['FTP','HTTP','SMTP','SSH'],ans:2},
+{id:148,level:'medium',topic:'math',q:'ΔABC is equilateral with side 6. Area?',opts:['9√3','12√3','15√3','18√3'],ans:0},
+{id:149,level:'medium',topic:'reasoning',q:'Rearrange GRAAMM to form a meaningful word:',opts:['MARRAM','MGRAMA','GRAMMA','MARGAM'],ans:0},
+{id:150,level:'medium',topic:'coding',q:'What is a foreign key?',opts:['Primary key in another table','A column with NULL values','An indexed column','Encrypted data'],ans:0},
+{id:151,level:'medium',topic:'math',q:'Profit = 25% of SP. Profit % on CP?',opts:['20%','25%','30%','33.33%'],ans:3},
+{id:152,level:'medium',topic:'coding',q:'Which is used for version control?',opts:['Docker','Kubernetes','Git','Jenkins'],ans:2},
+{id:153,level:'medium',topic:'reasoning',q:'If HOTEL is coded as FMRJB, then RESORT is?',opts:['PCQMPR','PDRNQU','PCRMPQ','PDRMPQ'],ans:0},
+{id:154,level:'medium',topic:'math',q:'tan 45° = ?',opts:['0','1','√2','√3/2'],ans:1},
+{id:155,level:'medium',topic:'coding',q:'Which is a NoSQL database?',opts:['MySQL','PostgreSQL','MongoDB','SQLite'],ans:2},
+{id:156,level:'medium',topic:'math',q:'How many ways to arrange 4 books from 6?',opts:['120','180','240','360'],ans:3},
+{id:157,level:'medium',topic:'coding',q:'What does ORM stand for?',opts:['Object Relational Mapping','Open Runtime Model','Output Request Method','Object Role Manager'],ans:0},
+{id:158,level:'medium',topic:'reasoning',q:'A shop sells 10 items at cost of 11. Profit % is?',opts:['5%','7%','10%','12%'],ans:2},
+{id:159,level:'medium',topic:'math',q:'A number when divided by 6 gives remainder 1. Which could it be?',opts:['12','13','18','24'],ans:1},
+{id:160,level:'medium',topic:'coding',q:'What is a deadlock?',opts:['Slow network','Processes waiting for each other infinitely','Memory overflow','Compiler error'],ans:1},
+{id:161,level:'medium',topic:'math',q:'Diagonal of a rectangle 10×6?',opts:['8','10','√136','√136≈11.66'],ans:3},
+{id:162,level:'medium',topic:'coding',q:'Which algorithm finds shortest path in a graph?',opts:['DFS','BFS','Dijkstra','Kruskal'],ans:2},
+{id:163,level:'medium',topic:'reasoning',q:'2 typists type 2 papers in 2 minutes. 8 typists type 8 papers in?',opts:['1 min','2 min','4 min','8 min'],ans:1},
+{id:164,level:'medium',topic:'math',q:'Sum of first 20 natural numbers?',opts:['190','200','210','220'],ans:2},
+{id:165,level:'medium',topic:'coding',q:'What is the purpose of a constructor in a class?',opts:['Destroys object','Initializes object','Returns a value','Inherits class'],ans:1},
+{id:166,level:'medium',topic:'math',q:'Solve: 2x + 3 = 15. x = ?',opts:['4','5','6','7'],ans:2},
+{id:167,level:'medium',topic:'coding',q:'DOM stands for?',opts:['Data Object Model','Document Object Model','Dynamic Output Model','Deployed Object Mode'],ans:1},
+{id:168,level:'medium',topic:'reasoning',q:'Unscramble: ETARINHEC → meaning?',opts:['Reach','Inherent','Recant','Inherit'],ans:3},
+{id:169,level:'medium',topic:'math',q:'If a+b=10, ab=24, then a²+b²=?',opts:['48','52','56','62'],ans:1},
+{id:170,level:'medium',topic:'coding',q:'What is "abstraction" in OOP?',opts:['Hiding internal details','Multiple inheritance','Creating objects','Reusing code'],ans:0},
+{id:171,level:'medium',topic:'math',q:'Cost: ₹750, 2 items. One sold at 20% profit, other at 20% loss. Net result?',opts:['No profit/loss','₹10 profit','₹10 loss','₹15 loss'],ans:0},
+{id:172,level:'medium',topic:'coding',q:'Which is a linear data structure?',opts:['Tree','Graph','Heap','Queue'],ans:3},
+{id:173,level:'medium',topic:'reasoning',q:'3 pipes fill tank in 2, 3, 4 hours. Together they fill in?',opts:['12/13 hr','13/12 hr','11/12 hr','12/11 hr'],ans:0},
+{id:174,level:'medium',topic:'math',q:'If log₁₀(100) = 2, then log₁₀(10) = ?',opts:['0.5','1','1.5','2'],ans:1},
+{id:175,level:'medium',topic:'coding',q:'What is a "null pointer" exception?',opts:['Division by zero','Accessing uninitialized reference','Stack overflow','Array out of bounds'],ans:1},
+{id:176,level:'medium',topic:'math',q:'In a 40-student class, 60% passed. Failed students?',opts:['12','14','16','18'],ans:2},
+{id:177,level:'medium',topic:'coding',q:'Which HTTP status code means "Not Found"?',opts:['200','301','400','404'],ans:3},
+{id:178,level:'medium',topic:'reasoning',q:'Introducing a man: "His mother is wife of my mother\'s son." Relationship?',opts:['Son','Nephew','Brother','Cousin'],ans:1},
+{id:179,level:'medium',topic:'math',q:'Workers: 10 do job in 12 days. After 3 days 5 leave. Total days?',opts:['18','19','20','21'],ans:3},
+{id:180,level:'medium',topic:'coding',q:'What is the time complexity of accessing an element in an array?',opts:['O(log n)','O(n)','O(1)','O(n²)'],ans:2},
+{id:181,level:'medium',topic:'math',q:'If 12 = 4, 18 = 6, 25 = ?, using the pattern:',opts:['7','8','9','10'],ans:2},
+{id:182,level:'medium',topic:'coding',q:'Which is used to prevent SQL injection?',opts:['Encryption','Prepared statements','Firewall','Tokenization'],ans:1},
+{id:183,level:'medium',topic:'reasoning',q:'6 people shake hands once with everyone. Total handshakes?',opts:['12','15','18','30'],ans:1},
+{id:184,level:'medium',topic:'math',q:'A = {1,2,3,4}, B = {3,4,5,6}. A∩B = ?',opts:['{1,2}','{3,4}','{5,6}','{1,2,3,4,5,6}'],ans:1},
+{id:185,level:'medium',topic:'coding',q:'Which is faster: hash table lookup vs binary search?',opts:['Binary search always','Hash table O(1) vs O(log n)','Equal speed','Depends on language'],ans:1},
+{id:186,level:'medium',topic:'math',q:'In how many ways can 3 boys, 2 girls sit in a row?',opts:['60','100','120','240'],ans:2},
+{id:187,level:'medium',topic:'coding',q:'REST stands for?',opts:['Real Entity State Transfer','Representational State Transfer','Remote Execution System Transfer','Request Entity State Type'],ans:1},
+{id:188,level:'medium',topic:'reasoning',q:'37 + 37 × 0 + 37 = ?',opts:['0','37','74','111'],ans:2},
+{id:189,level:'medium',topic:'math',q:'Hypotenuse of right triangle with legs 9 and 12?',opts:['13','15','17','19'],ans:1},
+{id:190,level:'medium',topic:'coding',q:'Which of these is a compiled language?',opts:['JavaScript','Python','PHP','C++'],ans:3},
+{id:191,level:'medium',topic:'math',q:'₹12000 at 10% CI for 3 years. Amount = ?',opts:['₹14520','₹15000','₹15972','₹16000'],ans:2},
+{id:192,level:'medium',topic:'coding',q:'What is the space complexity of merge sort?',opts:['O(1)','O(log n)','O(n)','O(n²)'],ans:2},
+{id:193,level:'medium',topic:'reasoning',q:'Ravi walked 5 km North, turned right, walked 3 km, turned right, walked 5 km. Distance from start?',opts:['3 km','5 km','8 km','11 km'],ans:0},
+{id:194,level:'medium',topic:'math',q:'If A can do 1/4 of work in 5 days, days to complete whole work?',opts:['10','15','20','25'],ans:2},
+{id:195,level:'medium',topic:'coding',q:'What is "lazy loading"?',opts:['Loading all at once','Delaying loading until needed','Caching data','Pre-fetching content'],ans:1},
+{id:196,level:'medium',topic:'math',q:'A shopkeeper buys 100 oranges for ₹200, sells 90 for ₹200. Profit/Loss?',opts:['No change','₹10 profit','₹10 loss','₹20 profit'],ans:0},
+{id:197,level:'medium',topic:'coding',q:'Which is NOT a valid variable name in Java?',opts:['_value','$count','2times','myVar'],ans:2},
+{id:198,level:'medium',topic:'reasoning',q:'What is the next number: 1, 2, 4, 7, 11, 16, ?',opts:['20','21','22','24'],ans:2},
+{id:199,level:'medium',topic:'math',q:'Mean of 2, 4, 6, 8, 10, 12, 14 = ?',opts:['7','8','9','10'],ans:1},
+{id:200,level:'medium',topic:'coding',q:'What does "git clone" do?',opts:['Creates new branch','Copies repository','Merges code','Deletes branch'],ans:1},
+
+// ---- HARD (100 questions) ----
+{id:201,level:'hard',topic:'coding',q:'What does O(1) mean?',opts:['Linear time','Constant time','Logarithmic time','Quadratic time'],ans:1},
+{id:202,level:'hard',topic:'math',q:'3 pipes A, B, C fill in 10, 12, 15 hrs. All open together?',opts:['4 hrs','5 hrs','6 hrs','3.5 hrs'],ans:0},
+{id:203,level:'hard',topic:'reasoning',q:'5 people in a circle: A opposite B. C between A and D. E between B and D. Opposite C?',opts:['A','B','D','E'],ans:3},
+{id:204,level:'hard',topic:'coding',q:'Inserting at beginning of linked list is:',opts:['O(n)','O(log n)','O(1)','O(n²)'],ans:2},
+{id:205,level:'hard',topic:'math',q:'Sum doubles in 5 years at SI. Years to become 4x?',opts:['10 yrs','12 yrs','15 yrs','20 yrs'],ans:2},
+{id:206,level:'hard',topic:'reasoning',q:'If 2+3=10, 7+2=63, 6+5=66, then 8+4=?',opts:['96','104','72','92'],ans:0},
+{id:207,level:'hard',topic:'coding',q:'Which sort has O(n log n) average and is in-place?',opts:['Merge Sort','Quick Sort','Bubble Sort','Insertion Sort'],ans:1},
+{id:208,level:'hard',topic:'math',q:'If log(x) + log(y) = log(x+y), what is x in terms of y?',opts:['y/(y-1)','y+1','(y+1)/y','y/(y+1)'],ans:0},
+{id:209,level:'hard',topic:'coding',q:'What is a race condition?',opts:['Fastest algorithm wins','Concurrent processes give unpredictable results','Memory leak','Deadlock variant'],ans:1},
+{id:210,level:'hard',topic:'reasoning',q:'5 friends scored: A>C, B<D, C>E, D<A, B>C. Highest scorer?',opts:['A','B','C','D'],ans:0},
+{id:211,level:'hard',topic:'math',q:'Number of diagonals in a polygon with 12 sides?',opts:['54','60','66','72'],ans:2},
+{id:212,level:'hard',topic:'coding',q:'What is the difference between process and thread?',opts:['No difference','Process has separate memory; threads share memory','Thread has more priority','Process is faster'],ans:1},
+{id:213,level:'hard',topic:'reasoning',q:'In a tournament, each team plays all others once. 10 teams → total games?',opts:['40','45','50','55'],ans:1},
+{id:214,level:'hard',topic:'math',q:'If α and β are roots of x² - 5x + 6 = 0, then α³ + β³ = ?',opts:['35','37','39','41'],ans:1},
+{id:215,level:'hard',topic:'coding',q:'What is the output of: print(type(1/2)) in Python 3?',opts:["<class 'int'>","<class 'float'>","<class 'fraction'>","Error"],ans:1},
+{id:216,level:'hard',topic:'math',q:'A train takes 30s to cross a platform twice its length at 72 km/h. Platform length?',opts:['100m','150m','200m','250m'],ans:2},
+{id:217,level:'hard',topic:'coding',q:'Which data structure supports O(log n) insert, delete, and search?',opts:['Hash Table','AVL Tree','Linked List','Stack'],ans:1},
+{id:218,level:'hard',topic:'reasoning',q:'ABCDEFGH is a regular octagon. How many triangles can be formed using vertices?',opts:['28','36','40','56'],ans:3},
+{id:219,level:'hard',topic:'math',q:'Area of the region bounded by |x|+|y|=1 is?',opts:['1','2','π','4'],ans:1},
+{id:220,level:'hard',topic:'coding',q:'What is "tail call optimization"?',opts:['Shortening function names','Reusing stack frame in tail recursion','Caching tail results','Removing last element'],ans:1},
+{id:221,level:'hard',topic:'math',q:'CI on ₹8000 for 1.5 years at 10% p.a. compounded semi-annually?',opts:['₹1200','₹1230','₹1261','₹1300'],ans:2},
+{id:222,level:'hard',topic:'coding',q:'Which design pattern creates only one instance of a class?',opts:['Factory','Observer','Singleton','Decorator'],ans:2},
+{id:223,level:'hard',topic:'reasoning',q:'Find: 13, 35, 57, 79, 911, ?',opts:['1113','1011','1112','1114'],ans:0},
+{id:224,level:'hard',topic:'math',q:'How many 4-digit numbers are divisible by 6?',opts:['1500','1499','1350','1200'],ans:0},
+{id:225,level:'hard',topic:'coding',q:'What is the purpose of "volatile" keyword in Java?',opts:['Prevent inheritance','Ensures variable always read from main memory','Makes variable immutable','Static allocation'],ans:1},
+{id:226,level:'hard',topic:'math',q:'Sum of infinite GP: first term 3, ratio 1/2?',opts:['4','5','6','7'],ans:2},
+{id:227,level:'hard',topic:'coding',q:'What is the time complexity of building a heap from n elements?',opts:['O(n log n)','O(n)','O(log n)','O(n²)'],ans:1},
+{id:228,level:'hard',topic:'reasoning',q:'Code: A=2, B=3, C=5, D=7 (primes). What is ABDC?',opts:['126','210','150','90'],ans:1},
+{id:229,level:'hard',topic:'math',q:'What is the remainder when 2^100 is divided by 3?',opts:['0','1','2','3'],ans:1},
+{id:230,level:'hard',topic:'coding',q:'In a B-tree, what is the minimum degree of a node?',opts:['Depends on t, where t≥2','Always 2','Always 3','Depends on data size'],ans:0},
+{id:231,level:'hard',topic:'math',q:'Distance between points (3,4) and (-1,1) on complex plane?',opts:['3','4','5','6'],ans:2},
+{id:232,level:'hard',topic:'coding',q:'What is "memoization"?',opts:['Memory management','Caching function results to avoid recomputation','Deleting unused memory','Optimizing loops'],ans:1},
+{id:233,level:'hard',topic:'reasoning',q:'Find the odd series: 8, 27, 64, 100, 125, 216',opts:['8','27','64','100'],ans:3},
+{id:234,level:'hard',topic:'math',q:'A coin is tossed 4 times. Probability of exactly 2 heads?',opts:['1/4','3/8','5/8','1/2'],ans:1},
+{id:235,level:'hard',topic:'coding',q:'What is the difference between "==" and "equals()" in Java?',opts:['Same thing','== compares reference, equals() compares value','== compares value, equals() compares reference','Neither compares values'],ans:1},
+{id:236,level:'hard',topic:'math',q:'How many zeros at end of 100!?',opts:['20','24','25','28'],ans:1},
+{id:237,level:'hard',topic:'coding',q:'What is consistent hashing used for?',opts:['Sorting data','Load balancing in distributed systems','Encrypting data','Graph traversal'],ans:1},
+{id:238,level:'hard',topic:'reasoning',q:'Puzzle: I have cities but no houses, mountains but no trees, water but no fish, roads but no cars. What am I?',opts:['A dream','A painting','A map','A book'],ans:2},
+{id:239,level:'hard',topic:'math',q:'How many distinct non-empty subsets of {1,2,3,4,5}?',opts:['25','30','31','32'],ans:2},
+{id:240,level:'hard',topic:'coding',q:'What is the purpose of "final" keyword in Java?',opts:['Creates abstraction','Prevents modification','Enables override','Increases speed'],ans:1},
+{id:241,level:'hard',topic:'math',q:'If f(x) = x² + 2x + 1, what is f(-3)?',opts:['4','2','0','-2'],ans:0},
+{id:242,level:'hard',topic:'coding',q:'What is the worst-case time complexity of QuickSort?',opts:['O(n log n)','O(n)','O(n²)','O(n³)'],ans:2},
+{id:243,level:'hard',topic:'reasoning',q:'Replace ? : 1, 5, 14, 30, 55, 91, ?',opts:['126','130','140','150'],ans:2},
+{id:244,level:'hard',topic:'math',q:'If A and B are mutually exclusive, P(A)=0.3, P(B)=0.5. P(AUB)?',opts:['0.15','0.65','0.80','1.0'],ans:2},
+{id:245,level:'hard',topic:'coding',q:'What is "garbage collection" in programming?',opts:['Deleting files','Automatic memory deallocation','Clearing cache','Removing bugs'],ans:1},
+{id:246,level:'hard',topic:'math',q:'Minimum value of 2sinθ + 3cosθ?',opts:['-√5','-√13','−√13','-2'],ans:2},
+{id:247,level:'hard',topic:'coding',q:'Which of these is a functional programming language?',opts:['Java','C++','Haskell','PHP'],ans:2},
+{id:248,level:'hard',topic:'reasoning',q:'A watch shows 3:15. What is the acute angle between the hands?',opts:['0°','7.5°','15°','22.5°'],ans:1},
+{id:249,level:'hard',topic:'math',q:'Number of ways to select 3 men from 5 and 2 women from 4?',opts:['40','60','70','80'],ans:1},
+{id:250,level:'hard',topic:'coding',q:'In distributed systems, CAP theorem states you can only guarantee 2 of:',opts:['Speed, Cost, Accuracy','Consistency, Availability, Partition tolerance','CPU, API, Protocol','Compression, Access, Performance'],ans:1},
+{id:251,level:'hard',topic:'math',q:'The LCM of two numbers is 120, HCF is 10. One number is 40. Other?',opts:['20','25','30','35'],ans:2},
+{id:252,level:'hard',topic:'coding',q:'What is "eventual consistency" in databases?',opts:['Data syncs immediately','Data will be consistent after some time','Transactions are atomic','ACID compliance'],ans:1},
+{id:253,level:'hard',topic:'reasoning',q:'Which figure completes the pattern? ◻▸◻▸◻ → △▸△▸?',opts:['△','▸','◻','○'],ans:0},
+{id:254,level:'hard',topic:'math',q:'Evaluate: ∑(i=1 to 10) i² = ?',opts:['275','350','385','420'],ans:2},
+{id:255,level:'hard',topic:'coding',q:'What is "idempotency" in REST APIs?',opts:['Fast response','Multiple calls produce same result','Stateless communication','Encrypted endpoints'],ans:1},
+{id:256,level:'hard',topic:'math',q:'Arithmetic mean of x and y is 10, geometric mean is 8. x+y = ? and xy = ?',opts:['20 and 64','20 and 32','16 and 64','10 and 80'],ans:0},
+{id:257,level:'hard',topic:'coding',q:'What is the purpose of a semaphore?',opts:['Sorting data','Controlling access to shared resources','Encrypting data','Error handling'],ans:1},
+{id:258,level:'hard',topic:'reasoning',q:'Logical: Some A are B. No B is C. Conclusion: Some A are not C?',opts:['Definitely true','Possibly true','Definitely false','Cannot determine'],ans:0},
+{id:259,level:'hard',topic:'math',q:'How many times does digit "3" appear from 1 to 100?',opts:['10','18','19','20'],ans:3},
+{id:260,level:'hard',topic:'coding',q:'What is "sharding" in databases?',opts:['Encrypting data','Splitting database into smaller parts','Backing up data','Indexing tables'],ans:1},
+{id:261,level:'hard',topic:'math',q:'If the area of an equilateral triangle is 25√3, what is its perimeter?',opts:['30','45','50','60'],ans:0},
+{id:262,level:'hard',topic:'coding',q:'What is the difference between mutex and semaphore?',opts:['Same thing','Mutex is binary, semaphore can be more','Semaphore is faster','Mutex is for databases only'],ans:1},
+{id:263,level:'hard',topic:'reasoning',q:'5 + 3 = 28, 9 + 1 = 810, 8 + 6 = 214, 5 + 4 = 19, 7 + 3 = ?',opts:['410','310','21','410'],ans:0},
+{id:264,level:'hard',topic:'math',q:'The value of (1+i)^8 where i=√(-1)?',opts:['8','16','0','1'],ans:1},
+{id:265,level:'hard',topic:'coding',q:'What is "CORS" in web development?',opts:['Certificate Of Required Security','Cross-Origin Resource Sharing','Content Object Routing System','Client Object Reference Standard'],ans:1},
+{id:266,level:'hard',topic:'math',q:'Solve: (x-2)(x+3) = 0. Values of x?',opts:['2 and -3','−2 and 3','2 and 3','-2 and -3'],ans:0},
+{id:267,level:'hard',topic:'coding',q:'What does SOLID stand for in software engineering?',opts:['5 design principles for OOP','A type of database','A testing framework','A deployment model'],ans:0},
+{id:268,level:'hard',topic:'reasoning',q:'In a code: TIGER = 84, LION = 50, BEAR = 26. WOLF = ?',opts:['52','60','56','48'],ans:2},
+{id:269,level:'hard',topic:'math',q:'How many 3-digit palindromes exist?',opts:['90','99','100','101'],ans:0},
+{id:270,level:'hard',topic:'coding',q:'What is "event sourcing" in system design?',opts:['Logging UI events','Storing all state changes as sequence of events','Real-time data streaming','Message queue system'],ans:1},
+{id:271,level:'hard',topic:'math',q:'The sum of all prime numbers less than 20 is?',opts:['56','57','58','60'],ans:1},
+{id:272,level:'hard',topic:'coding',q:'What is the purpose of "try-with-resources" in Java?',opts:['Retry failed operations','Automatic resource closure','Multiple catch blocks','Async processing'],ans:1},
+{id:273,level:'hard',topic:'reasoning',q:'What comes next: J, F, M, A, M, J, J, A, ?',opts:['N','O','S','P'],ans:2},
+{id:274,level:'hard',topic:'math',q:'Value of tan(π/4) + sin(π/6) + cos(0)?',opts:['2.5','2.0','3.0','1.5'],ans:0},
+{id:275,level:'hard',topic:'coding',q:'What is "dependency injection"?',opts:['Installing libraries','Passing dependencies from outside rather than creating inside','Loading modules','Compiling code'],ans:1},
+{id:276,level:'hard',topic:'math',q:'How many 4-letter words from "COMPUTER" (no repeat)?',opts:['1080','1260','1680','2040'],ans:2},
+{id:277,level:'hard',topic:'coding',q:'What is "blue-green deployment"?',opts:['UI color scheme','Zero-downtime deployment with two identical environments','A CI/CD pipeline','Color-coded error logs'],ans:1},
+{id:278,level:'hard',topic:'reasoning',q:'Analogy: Neuron : Brain :: Pixel : ?',opts:['Screen','Camera','Image','Computer'],ans:2},
+{id:279,level:'hard',topic:'math',q:'If P(A|B) = 0.6, P(B) = 0.5, P(A) = 0.4. P(B|A)?',opts:['0.65','0.70','0.75','0.80'],ans:2},
+{id:280,level:'hard',topic:'coding',q:'What is "pub-sub" architecture?',opts:['Publishing software','Publishers send messages to subscribers via a broker','Peer-to-peer network','Public API subscriptions'],ans:1},
+{id:281,level:'hard',topic:'math',q:'Smallest 6-digit number divisible by 111?',opts:['100011','100158','100269','100359'],ans:0},
+{id:282,level:'hard',topic:'coding',q:'What is "horizontal scaling"?',opts:['Upgrading existing servers','Adding more machines to distribute load','Increasing CPU speed','Expanding storage'],ans:1},
+{id:283,level:'hard',topic:'reasoning',q:'Decode: 4-15-14-20 = ?',opts:['DONT','DONE','DOLT','FONT'],ans:0},
+{id:284,level:'hard',topic:'math',q:'If |x - 3| < 2, which range satisfies this?',opts:['1 < x < 5','1 ≤ x ≤ 5','0 < x < 4','2 < x < 6'],ans:0},
+{id:285,level:'hard',topic:'coding',q:'What is "circuit breaker" pattern in microservices?',opts:['Hardware failure prevention','Stops requests to failing services temporarily','Network routing','Load distribution'],ans:1},
+{id:286,level:'hard',topic:'math',q:'Area of sector with radius 14 and angle 90°? (π=22/7)',opts:['154 cm²','162 cm²','176 cm²','196 cm²'],ans:0},
+{id:287,level:'hard',topic:'coding',q:'What is "idempotent" HTTP method?',opts:['POST','GET','PATCH','GET, PUT, DELETE'],ans:3},
+{id:288,level:'hard',topic:'reasoning',q:'Complete: 2, 12, 36, 80, 150, ?',opts:['216','240','252','252'],ans:2},
+{id:289,level:'hard',topic:'math',q:'Solution to differential equation dy/dx = y has general solution?',opts:['y = Ce^x','y = Cx','y = C/x','y = Ce^(-x)'],ans:0},
+{id:290,level:'hard',topic:'coding',q:'What is the primary use of Redis?',opts:['Relational database','In-memory caching and data structure store','File storage','Message compiler'],ans:1},
+{id:291,level:'hard',topic:'math',q:'A point P divides line joining (2,5) and (8,-1) in 1:2 internally. P = ?',opts:['(4,3)','(5,2)','(4,2)','(3,4)'],ans:0},
+{id:292,level:'hard',topic:'coding',q:'What is "eventual consistency" vs "strong consistency"?',opts:['Same concept','Eventual: data syncs later; Strong: immediately consistent','Strong is slower','Eventual is ACID-compliant'],ans:1},
+{id:293,level:'hard',topic:'reasoning',q:'5 Qs, each 3 marks for correct, -1 for wrong. A gets 4 right. Score?',opts:['8','9','11','12'],ans:2},
+{id:294,level:'hard',topic:'math',q:'What is the range of f(x) = 2 + 3sin(x)?',opts:['[-1, 5]','[2, 5]','-1 to 5','-3 to 3'],ans:0},
+{id:295,level:'hard',topic:'coding',q:'Which concept does React\'s Virtual DOM primarily help with?',opts:['Server-side rendering','Efficient DOM updates by minimizing actual DOM changes','CSS styling','State management'],ans:1},
+{id:296,level:'hard',topic:'math',q:'Number of ways to distribute 5 identical balls in 3 distinct boxes?',opts:['21','25','35','45'],ans:0},
+{id:297,level:'hard',topic:'coding',q:'What is the purpose of "Load Balancer" in system design?',opts:['Reduce memory usage','Distribute traffic across multiple servers','Encrypt network traffic','Speed up queries'],ans:1},
+{id:298,level:'hard',topic:'math',q:'Sum of series: 1/(1×2) + 1/(2×3) + ... + 1/(9×10) = ?',opts:['9/10','8/9','1','10/11'],ans:0},
+{id:299,level:'hard',topic:'coding',q:'What is "throttling" vs "debouncing"?',opts:['Same technique','Throttle limits rate; Debounce delays until inactivity','Debounce is faster','Throttle is for APIs only'],ans:1},
+{id:300,level:'hard',topic:'math',q:'If a cube has volume 216 cm³, what is the total surface area?',opts:['144 cm²','180 cm²','196 cm²','216 cm²'],ans:0},
+];
+
+// ============================================================
+// CONSTANTS
+// ============================================================
+const TOTAL_TIME = 30 * 60;
+const Q_COUNT    = 20;
+
+// ── Backend API base — change this to your server URL ──
+const API_BASE = 'https://ucet-backend.onrender.com/api';
+
+// ============================================================
+// API HELPERS
+// ============================================================
+function getToken() { return localStorage.getItem('im_admin_token') || ''; }
+function setToken(t) { localStorage.setItem('im_admin_token', t); }
+function clearToken() { localStorage.removeItem('im_admin_token'); }
+
+async function api(method, path, body) {
+  const opts = {
+    method,
+    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + getToken() },
+  };
+  if (body) opts.body = JSON.stringify(body);
+  try {
+    const res  = await fetch(API_BASE + path, opts);
+    const data = await res.json().catch(() => ({}));
+    return { ok: res.ok, status: res.status, data };
+  } catch(e) {
+    return { ok: false, status: 0, data: { error: 'Cannot reach backend — is the server running?' } };
+  }
+}
+
+// ============================================================
+// STATE
+// ============================================================
+let S = {
+  screen: 'landing',
+  collegeName: '',
+  candidate: { name: '', dept: '', college: '', regno: '' },
+  questions: [], currentQ: 0, answers: {},
+  timeLeft: TOTAL_TIME, timeTaken: 0, timerInterval: null,
+  timeExpired: false,
+  tabSwitches: 0, copyAttempts: 0, blocked: false,
+  malpracticeLog: [],           // [{type, questionNo, occurredAt}]
+  hrEmail: '', hrPass: '', hrError: '', hrLoading: false,
+  selectedStudent: null, hrTab: 'live', hrSearch: '',
+  submissions: [],
+  activeSessions: [],
+  lbRefreshInterval: null,
+  recentUsedIds: JSON.parse(localStorage.getItem('im_recent_ids') || '[]'),
+  _sessionId: null,
+  _heartbeatInterval: null,
+};
+
+// ── Load initial settings from backend ──
+(async () => {
+  const r = await api('GET', '/settings/college');
+  if (r.ok) S.collegeName = r.data.collegeName || '';
+})();
+
+// ── Active Session Helpers (via backend) ──
+async function registerActiveSession(candidate) {
+  S._sessionId = Date.now() + '_' + Math.random().toString(36).slice(2);
+  await api('POST', '/sessions/start', {
+    sessionId: S._sessionId,
+    name: candidate.name, dept: candidate.dept,
+    college: candidate.college, regno: candidate.regno,
+    collegeName: S.collegeName
+  });
+}
+async function heartbeatSession() {
+  if (!S._sessionId) return;
+  await api('POST', '/sessions/heartbeat', { sessionId: S._sessionId });
+}
+async function removeActiveSession() {
+  if (!S._sessionId) return;
+  await api('DELETE', `/sessions/${S._sessionId}`);
+  S._sessionId = null;
+}
+async function getActiveSessions() {
+  const r = await api('GET', '/sessions/active');
+  return r.ok ? (r.data.sessions || []) : [];
+}
+
+// ============================================================
+// HELPERS
+// ============================================================
+function shuffle(arr) { return [...arr].sort(() => Math.random() - 0.5); }
+
+async function isCandidateRegistered(name, regno) {
+  const r = await api('POST', '/candidates/check', { name, regno });
+  return r.ok ? r.data.registered : false;
+}
+async function saveRegisteredCandidate(name, regno) {
+  await api('POST', '/candidates/register', { name, regno });
+}
+async function removeRegisteredCandidate(name, regno) {
+  await api('DELETE', '/candidates/register', { name, regno });
+}
+
+function selectQuestions() {
+  // Try to avoid recently used questions
+  const recent = new Set(S.recentUsedIds.slice(-60));
+  const easy = ALL_QUESTIONS.filter(q => q.level === 'easy');
+  const medium = ALL_QUESTIONS.filter(q => q.level === 'medium');
+  const hard = ALL_QUESTIONS.filter(q => q.level === 'hard');
+
+  function pickFrom(pool, n) {
+    const fresh = pool.filter(q => !recent.has(q.id));
+    const source = fresh.length >= n ? fresh : pool;
+    return shuffle(source).slice(0, n);
+  }
+
+  const picked = [
+    ...pickFrom(easy, 7),
+    ...pickFrom(medium, 7),
+    ...pickFrom(hard, 6),
+  ];
+  const shuffled = shuffle(picked);
+
+  // Save used IDs
+  const usedIds = shuffled.map(q => q.id);
+  const newRecent = [...S.recentUsedIds, ...usedIds].slice(-120);
+  localStorage.setItem('im_recent_ids', JSON.stringify(newRecent));
+  S.recentUsedIds = newRecent;
+
+  return shuffled;
+}
+
+function calcScore(sub) {
+  // Backend stores pre-computed score; use it directly
+  if (sub.score !== undefined && sub.score !== null) return sub.score;
+  const qs = sub.questions || [];
+  const ans = sub.answers || {};
+  return qs.filter((q, i) => ans[i] === q.ans).length;
+}
+
+function breakdown(sub) {
+  const qs = sub.questions || ALL_QUESTIONS.slice(0, Q_COUNT);
+  return ['easy', 'medium', 'hard'].map(lv => {
+    const idx = qs.map((q, i) => q.level === lv ? i : -1).filter(i => i >= 0);
+    return { level: lv, total: idx.length, correct: idx.filter(i => sub.answers[i] === qs[i].ans).length };
+  });
+}
+
+function gradeTag(pct) {
+  if (pct >= 85) return { label: 'Outstanding', bg: 'rgba(0,194,255,0.15)', color: '#00c2ff' };
+  if (pct >= 70) return { label: 'Excellent', bg: 'rgba(0,230,163,0.12)', color: '#00e6a3' };
+  if (pct >= 55) return { label: 'Good', bg: 'rgba(123,92,245,0.12)', color: '#7b5cf5' };
+  if (pct >= 40) return { label: 'Average', bg: 'rgba(250,204,21,0.12)', color: '#facc15' };
+  return { label: 'Needs Improvement', bg: 'rgba(255,77,109,0.12)', color: '#ff4d6d' };
+}
+
+function fmtTime(secs) {
+  const m = Math.floor(secs / 60), s = secs % 60;
+  return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+
+// ============================================================
+// RENDER
+// ============================================================
+function render() {
+  const app = document.getElementById('app');
+  const screens = {
+    landing: landingHTML, test: testHTML, blocked: blockedHTML,
+    finished: finishedHTML, hrlogin: hrLoginHTML, hr: hrHTML, student: studentHTML
+  };
+  app.innerHTML = (screens[S.screen] || landingHTML)();
+  attachEvents();
+}
+
+// ============================================================
+// LANDING
+// ============================================================
+function landingHTML() {
+  const c = S.candidate;
+  return `
+  <div class="fade-in">
+    <div class="logo-wrap">
+      <img src="https://i.ibb.co/Y700nwHH/Screenshot-2026-04-13-132022.png" alt="UCET" onerror="this.style.display='none'"/>
+      <div class="logo-text">UCET</div>
+      <div class="logo-sub">Technical Aptitude Platform</div>
+    </div>
+
+    ${S.collegeName ? `
+    <div style="text-align:center;margin-bottom:1rem;">
+      <div style="display:inline-flex;align-items:center;gap:8px;padding:8px 20px;background:linear-gradient(135deg,rgba(0,194,255,0.1),rgba(123,92,245,0.1));border:1px solid rgba(0,194,255,0.25);border-radius:20px;">
+        <span style="font-size:16px;">🏛️</span>
+        <span style="font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--accent);">${S.collegeName}</span>
+      </div>
+    </div>` : ''}
+
+    <div style="text-align:center;margin-bottom:1.75rem;">
+      <h1 style="font-family:'Syne',sans-serif;font-size:22px;font-weight:700;margin-bottom:6px;">Technical Aptitude Test</h1>
+      <p style="color:var(--text3);font-size:14px;">20 questions &nbsp;·&nbsp; 30 minutes &nbsp;·&nbsp; Auto-scored</p>
+    </div>
+
+    <div class="card slide-up">
+      <div style="font-size:12px;font-weight:700;color:var(--text3);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:1.25rem;display:flex;align-items:center;gap:8px;">
+        <span style="width:18px;height:18px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:4px;display:inline-flex;align-items:center;justify-content:center;font-size:10px;">✦</span>
+        Candidate Details
+      </div>
+      <div class="inp-group">
+        <label class="lbl">Full Name</label>
+        <input class="inp" id="f_name" placeholder="Enter your full name" value="${c.name}" autocomplete="off"/>
+      </div>
+      <div class="inp-group">
+        <label class="lbl">Department</label>
+        <input class="inp" id="f_dept" placeholder="e.g. CSE, IT, ECE" value="${c.dept}"/>
+      </div>
+      <div class="inp-group">
+        <label class="lbl">College Name</label>
+        <input class="inp" id="f_college" placeholder="Enter your college name" value="${c.college}"/>
+      </div>
+      <div class="inp-group" style="margin-bottom:0;">
+        <label class="lbl">Registration Number</label>
+        <input class="inp" id="f_regno" placeholder="e.g. 22IT08" value="${c.regno}" autocomplete="off"/>
+        <div id="reg_error" class="err-text" style="display:none;"></div>
+      </div>
+    </div>
+
+    <div class="alert alert-warn" style="margin-top:-0.25rem;">
+      <span>⚠️</span>
+      <span>Tab switching or copy/paste <strong>immediately disqualifies</strong> you. Your session will be flagged and reported to Admin.</span>
+    </div>
+
+    <div style="display:flex;gap:10px;margin-top:0.5rem;">
+      <button class="btn btn-primary" id="startBtn" style="flex:2;">
+        <span style="display:flex;align-items:center;justify-content:center;gap:8px;">Start Test <span style="font-size:18px;">→</span></span>
+      </button>
+      <button class="btn btn-secondary" id="hrLoginBtn" style="flex:1;">Admin Login</button>
+    </div>
+
+    <div style="display:flex;gap:12px;margin-top:1rem;">
+      <div class="metric-box" style="flex:1;padding:0.75rem;">
+        <div class="metric-label">Questions</div>
+        <div class="metric-value" style="font-size:18px;color:var(--accent);">20</div>
+      </div>
+      <div class="metric-box" style="flex:1;padding:0.75rem;">
+        <div class="metric-label">Duration</div>
+        <div class="metric-value" style="font-size:18px;color:var(--accent2);">30 min</div>
+      </div>
+      <div class="metric-box" style="flex:1;padding:0.75rem;">
+        <div class="metric-label">Levels</div>
+        <div class="metric-value" style="font-size:18px;color:var(--accent3);">3</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ============================================================
+// TEST SCREEN
+// ============================================================
+function testHTML() {
+  const q = S.questions[S.currentQ];
+  const pct = (S.timeLeft / TOTAL_TIME) * 100;
+  const timerColor = S.timeLeft < 300 ? 'var(--danger)' : S.timeLeft < 600 ? 'var(--warn)' : 'var(--accent)';
+  const barColor = S.timeLeft < 300 ? '#ff4757' : S.timeLeft < 600 ? '#ffb300' : '#00c2ff';
+  const answeredCount = Object.keys(S.answers).length;
+
+  return `
+  <div class="fade-in">
+    <div class="logo-wrap" style="padding:0.75rem 0 0.5rem;border-bottom:1px solid var(--border);margin-bottom:1rem;">
+      <div class="logo-text" style="font-size:16px;">UCET</div>
+      ${S.collegeName ? `<div style="font-size:11px;color:var(--accent);letter-spacing:0.05em;margin-top:2px;">🏛️ ${S.collegeName}</div>` : ''}
+    </div>
+
+    ${S.timeExpired ? `<div class="time-expired-banner">⏰ Time's up! Please submit your test.</div>` : ''}
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <div>
+        <span style="font-size:12px;color:var(--text3);">Q${S.currentQ + 1} <span style="color:var(--border2);">/</span> ${Q_COUNT}</span>
+        <span style="font-size:12px;color:var(--text3);margin-left:8px;">·</span>
+        <span style="font-size:12px;color:var(--text3);margin-left:8px;">${S.candidate.name}</span>
+      </div>
+      <div class="timer-display ${S.timeLeft < 300 && !S.timeExpired ? 'timer-critical' : S.timeLeft < 600 && !S.timeExpired ? 'timer-warn' : ''}" style="color:${S.timeLeft < 300 ? 'var(--danger)' : S.timeLeft < 600 ? 'var(--warn)' : 'var(--text)'};">
+        ⏱ ${fmtTime(S.timeLeft)}
+      </div>
+    </div>
+
+    <div class="pbar-wrap">
+      <div class="pbar-fill" id="tFill" style="width:${pct}%;background:${S.timeLeft < 300 ? 'linear-gradient(90deg,#ff4d6d,#c0392b)' : S.timeLeft < 600 ? 'linear-gradient(90deg,#facc15,#f59e0b)' : 'linear-gradient(135deg,#00c2ff,#7b5cf5)'};"></div>
+    </div>
+
+    <div class="qdots">
+      ${S.questions.map((_, i) => `<div class="qdot ${S.answers[i] !== undefined ? 'answered' : i === S.currentQ ? 'current' : ''}"></div>`).join('')}
+    </div>
+
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:1rem;">
+        <span class="badge badge-${q.level}">${q.level}</span>
+        <span class="badge" style="background:rgba(255,255,255,0.05);color:var(--text3);">${q.topic}</span>
+      </div>
+      <p style="font-size:16px;line-height:1.75;color:var(--text);font-weight:400;">${q.q}</p>
+    </div>
+
+    <div id="options-container">
+      ${q.opts.map((o, i) => `
+        <button class="opt-btn ${S.answers[S.currentQ] === i ? 'selected' : ''} ${S.timeExpired ? 'disabled' : ''}" data-opt="${i}">
+          <span class="opt-letter">${String.fromCharCode(65 + i)}</span>
+          <span>${o}</span>
+        </button>
+      `).join('')}
+    </div>
+
+    <div style="display:flex;gap:10px;margin-top:1rem;">
+      ${S.currentQ > 0 && !S.timeExpired ? `<button class="btn btn-secondary" id="prevBtn" style="flex:1;">← Back</button>` : `<div style="flex:1;"></div>`}
+      ${S.currentQ < Q_COUNT - 1 && !S.timeExpired
+        ? `<button class="btn btn-primary" id="nextBtn" style="flex:1;">Next →</button>`
+        : `<button class="btn btn-success" id="submitBtn" style="flex:${S.timeExpired ? 2 : 1};">
+            <span style="display:flex;align-items:center;justify-content:center;gap:6px;">✓ Submit Test</span>
+           </button>`
+      }
+    </div>
+    <p style="text-align:center;font-size:12px;color:var(--text3);margin-top:10px;">${answeredCount}/${Q_COUNT} answered</p>
+  </div>`;
+}
+
+// ============================================================
+// BLOCKED SCREEN
+// ============================================================
+function blockedHTML() {
+  const lastType = S._lastMalpracticeType;
+  const reasonText = lastType === 'screenshot_attempt'
+    ? '📸 Screenshot attempt detected'
+    : lastType === 'copy_attempt'
+    ? '📋 Copy / Paste attempt detected'
+    : '🔁 Tab switch / App switch detected';
+
+  return `
+  <div class="fade-in">
+    <div class="logo-wrap" style="padding:0.75rem 0 0.5rem;">
+      <div class="logo-text" style="font-size:16px;">UCET</div>
+    </div>
+    <div class="blocked-screen">
+      <span class="blocked-icon">🚫</span>
+      <div class="blocked-title">Disqualified</div>
+      <div class="blocked-sub">
+        <strong style="color:var(--danger);">${reasonText}</strong><br/>
+        This attempt has been <strong style="color:var(--danger);">flagged and reported</strong> to Admin.
+      </div>
+      <div class="blocked-stats">
+        <span>Tab switches: <strong>${S.tabSwitches}</strong></span>
+        <span>·</span>
+        <span>Copy attempts: <strong>${S.copyAttempts}</strong></span>
+      </div>
+    </div>
+    <div class="card" style="text-align:center;">
+      <p style="font-size:14px;color:var(--text2);line-height:1.8;">
+        Dear <strong style="color:var(--text);">${S.candidate.name}</strong>,<br/>
+        Your test has been terminated due to integrity violations.<br/>
+        <span style="color:var(--text3);font-size:13px;">Admin has been notified. Contact the recruitment team for next steps.</span>
+      </p>
+    </div>
+  </div>`;
+}
+
+// ============================================================
+// FINISHED SCREEN
+// ============================================================
+function finishedHTML() {
+  return `
+  <div class="fade-in" style="display:flex;align-items:center;justify-content:center;min-height:80vh;">
+    <div style="width:100%;text-align:center;">
+      <div class="logo-wrap" style="padding:0 0 2rem;">
+        <div class="logo-text" style="font-size:18px;">UCET</div>
+      </div>
+      <div class="card" style="text-align:center;padding:2.5rem 2rem;border-color:rgba(0,230,163,0.2);box-shadow:0 0 40px rgba(0,230,163,0.06);">
+        <div style="font-size:58px;margin-bottom:1.25rem;">🎉</div>
+        <div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--text);margin-bottom:0.75rem;letter-spacing:0.5px;">
+          Test Submitted Successfully!
+        </div>
+        <div style="width:48px;height:3px;background:var(--grad);border-radius:2px;margin:0 auto 1.5rem;"></div>
+        <p style="font-size:15px;color:var(--text2);line-height:1.9;">
+          Dear <strong style="color:var(--accent3);">${S.candidate.name}</strong>,<br/>
+          your response has been recorded.<br/>
+          Please wait while the admin reviews your performance.
+        </p>
+        <p style="margin-top:1.25rem;font-size:14px;font-weight:600;color:var(--accent);">
+          We will get back to you soon 🚀
+        </p>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ============================================================
+// HR LOGIN
+// ============================================================
+function hrLoginHTML() {
+  return `
+  <div class="fade-in" style="max-width:360px;margin:0 auto;">
+    <div class="logo-wrap">
+      <div class="logo-text">UCET</div>
+      <div class="logo-sub">Admin Portal</div>
+    </div>
+
+    <div class="card slide-up">
+      <div style="font-family:'Syne',sans-serif;font-size:18px;font-weight:700;margin-bottom:4px;">Admin Login</div>
+      <div style="font-size:13px;color:var(--text3);margin-bottom:1.5rem;">Authorised access only</div>
+
+      <div class="inp-group">
+        <label class="lbl">Email</label>
+        <input class="inp ${S.hrError ? 'error' : ''}" id="hrEmail" type="email" placeholder="Admin email" value="${S.hrEmail}" autocomplete="off"/>
+      </div>
+      <div class="inp-group">
+        <label class="lbl">Password</label>
+        <input class="inp ${S.hrError ? 'error' : ''}" id="hrPass" type="password" placeholder="Password" value="${S.hrPass}"/>
+      </div>
+      ${S.hrError ? `<div class="alert alert-danger" style="margin-bottom:1rem;"><span>✗</span><span>${S.hrError}</span></div>` : ''}
+      <button class="btn btn-primary" id="hrSubmitBtn">Login to Dashboard</button>
+    </div>
+
+    <div style="text-align:center;margin-top:1rem;">
+      <span class="back-link" id="backToLanding">← Back to test</span>
+    </div>
+  </div>`;
+}
+
+// ============================================================
+// HR DASHBOARD
+// ============================================================
+function hrHTML() {
+  const subs = [...S.submissions].sort((a, b) => calcScore(b) - calcScore(a) || (a.time_taken - b.time_taken));
+  const cleanSubs = subs.filter(s => !s.blocked && s.tab_switches === 0 && s.copy_attempts === 0);
+  const restrictedSubs = subs.filter(s => s.blocked || s.tab_switches > 0 || s.copy_attempts > 0);
+  const avg = subs.length ? Math.round(subs.reduce((acc, r) => acc + calcScore(r), 0) / subs.length) : 0;
+
+  // Live feed = all clean subs sorted score high→low, newest flagged with NEW badge
+  const liveFeed = [...cleanSubs].sort((a,b) => calcScore(b) - calcScore(a) || a.time_taken - b.time_taken);
+  const newestName = S.lastSubmittedName || '';
+
+  return `
+  <div class="fade-in">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;">
+      <div>
+        <div class="logo-text" style="font-size:18px;">UCET</div>
+        <div style="font-size:11px;color:var(--text3);letter-spacing:0.08em;text-transform:uppercase;margin-top:2px;">Admin Dashboard</div>
+      </div>
+      <button class="btn btn-secondary btn-sm" id="hrLogout">Logout</button>
+    </div>
+
+    <!-- College Name Setting -->
+    <div class="card" style="margin-bottom:1rem;padding:1rem 1.25rem;">
+      <div style="font-size:11px;font-weight:700;color:var(--text3);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:10px;">🏛️ Today's Test College</div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <input class="inp" id="collegeNameInput" placeholder="Enter college name (e.g. Ultra College)" value="${S.collegeName}" style="margin:0;flex:1;"/>
+        <button class="btn btn-primary btn-sm" id="saveCollegeName" style="white-space:nowrap;">Set College</button>
+      </div>
+      ${S.collegeName ? `<div style="font-size:12px;color:var(--accent3);margin-top:8px;">✓ Active: <strong>${S.collegeName}</strong></div>` : ''}
+    </div>
+
+    <!-- Download Report Button -->
+    <div class="card" style="margin-bottom:1rem;padding:1rem 1.25rem;border-color:rgba(123,92,245,0.3);">
+      <div style="font-size:11px;font-weight:700;color:var(--text3);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:10px;">📥 Download Test Report</div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <input type="date" class="inp" id="reportDateInput" value="${new Date().toISOString().split('T')[0]}" style="margin:0;flex:1;min-width:160px;"/>
+        <button class="btn btn-sm" id="downloadReportBtn" style="background:linear-gradient(135deg,var(--accent2),#5a3fd4);color:#fff;white-space:nowrap;box-shadow:0 4px 16px rgba(123,92,245,0.3);">⬇ Download Report</button>
+      </div>
+      <div style="font-size:12px;color:var(--text3);margin-top:8px;">Generates a detailed HTML report with all student answers for the selected date.</div>
+    </div>
+
+    <div class="metrics metrics-3" style="margin-bottom:1.25rem;">
+      <div class="metric-box">
+        <div class="metric-label">Total</div>
+        <div class="metric-value" style="color:var(--accent);">${subs.length}</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-label">Avg Score</div>
+        <div class="metric-value" style="color:var(--accent2);">${avg}/${Q_COUNT}</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-label">Flagged</div>
+        <div class="metric-value" style="color:${restrictedSubs.length > 0 ? 'var(--danger)' : 'var(--success)'};">${restrictedSubs.length}</div>
+      </div>    </div>
+
+    <div class="nav-tabs">
+      <button class="nav-tab ${S.hrTab === 'live' ? 'active' : ''}" id="tabLive">
+        <span style="display:inline-flex;align-items:center;gap:6px;">
+          <span class="live-dot-wrap" style="display:inline-block;"><span class="live-dot-ping"></span><span class="live-dot"></span></span>
+          Live
+        </span>
+      </button>
+      <button class="nav-tab ${S.hrTab === 'active' ? 'active' : ''}" id="tabActive">
+        <span style="display:inline-flex;align-items:center;gap:4px;">
+          ⏱️ Active <span style="background:rgba(0,194,255,0.2);color:var(--accent);border-radius:10px;padding:0 6px;font-size:10px;">${(S.activeSessions||[]).length}</span>
+        </span>
+      </button>
+      <button class="nav-tab ${S.hrTab === 'rankings' ? 'active' : ''}" id="tabRankings">🏆 Ranks</button>
+      <button class="nav-tab ${S.hrTab === 'restricted' ? 'active' : ''}" id="tabRestricted">🚫 (${restrictedSubs.length})</button>
+      <button class="nav-tab ${S.hrTab === 'completed' ? 'active' : ''}" id="tabCompleted">✅ Done (${subs.length})</button>
+      <button class="nav-tab ${S.hrTab === 'cleardata' ? 'active' : ''}" id="tabClearData" style="color:var(--danger);">🗑️ Clear</button>
+    </div>
+
+    ${S.hrTab === 'live' ? `
+    <div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+        <div>
+          <div style="font-family:'Syne',sans-serif;font-size:15px;font-weight:700;">Live Leaderboard</div>
+          <div style="font-size:12px;color:var(--text3);margin-top:2px;">Auto-refreshes every 5s · Sorted by score</div>
+        </div>
+        <span class="lb-auto-badge">
+          <span class="live-dot-wrap" style="display:inline-block;width:8px;height:8px;"><span class="live-dot-ping" style="background:var(--accent3);"></span><span class="live-dot" style="width:8px;height:8px;background:var(--accent3);"></span></span>
+          AUTO
+        </span>
+      </div>
+      <div class="lb-refresh-bar"><div class="lb-refresh-fill" id="lbRefillBar" style="width:100%;"></div></div>
+
+      ${liveFeed.length === 0 ? `
+      <div style="text-align:center;padding:3rem 1rem;border:1px dashed var(--border);border-radius:var(--radius-lg);">
+        <div style="font-size:32px;margin-bottom:12px;">📭</div>
+        <div style="font-size:15px;font-weight:600;margin-bottom:6px;">Waiting for submissions...</div>
+        <div style="font-size:13px;color:var(--text3);">Results will appear here as candidates submit their test</div>
+      </div>` : ''}
+
+      ${liveFeed.map((s, i) => {
+        const sc = calcScore(s);
+        const pct = Math.round((sc / Q_COUNT) * 100);
+        const grade = gradeTag(pct);
+        const isNew = s.name === newestName;
+        const rankClass = i === 0 ? 'feed-rank-1' : i === 1 ? 'feed-rank-2' : i === 2 ? 'feed-rank-3' : 'feed-rank-n';
+        const barColor = pct >= 70 ? '#00e676' : pct >= 40 ? '#ffb300' : '#ff4757';
+        return `
+        <div class="feed-card" style="animation-delay:${i * 0.05}s;" data-student="${S.submissions.indexOf(s)}">
+          <span class="feed-rank ${rankClass}">${i + 1}</span>
+          <div style="flex:1;min-width:0;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:2px;">
+              <span style="font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${s.name}</span>
+              ${isNew ? `<span class="feed-new-badge">NEW</span>` : ''}
+            </div>
+            <div style="font-size:12px;color:var(--text3);margin-bottom:6px;">${s.dept} · ${s.regno}</div>
+            <div class="feed-score-bar-bg">
+              <div class="feed-score-bar" style="width:${pct}%;background:${barColor};"></div>
+            </div>
+          </div>
+          <div style="text-align:right;flex-shrink:0;">
+            <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:${barColor};">${sc}<span style="font-size:12px;font-weight:400;color:var(--text3);">/${Q_COUNT}</span></div>
+            <div style="font-size:11px;padding:2px 8px;border-radius:10px;background:${grade.bg};color:${grade.color};margin-top:4px;display:inline-block;">${grade.label}</div>
+          </div>
+        </div>`;
+      }).join('')}
+
+      ${liveFeed.length > 0 ? `
+      <div style="margin-top:1rem;padding:12px 16px;background:var(--bg3);border-radius:var(--radius-sm);border:1px solid var(--border);">
+        <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--text3);">
+          <span>Highest score</span>
+          <span style="color:var(--success);font-weight:600;">${calcScore(liveFeed[0])}/${Q_COUNT} — ${liveFeed[0].name}</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--text3);margin-top:6px;">
+          <span>Pass rate (≥40%)</span>
+          <span style="color:var(--accent);font-weight:600;">${Math.round((liveFeed.filter(s=>calcScore(s)/Q_COUNT>=0.4).length/liveFeed.length)*100)}%</span>
+        </div>
+      </div>` : ''}
+    </div>
+    ` : S.hrTab === 'active' ? `
+    <div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+        <div>
+          <div style="font-family:'Syne',sans-serif;font-size:15px;font-weight:700;">⏱️ Active Test Sessions</div>
+          <div style="font-size:12px;color:var(--text3);margin-top:2px;">Candidates currently taking the test · Refreshes every 5s</div>
+        </div>
+        <span class="lb-auto-badge">
+          <span class="live-dot-wrap" style="display:inline-block;width:8px;height:8px;"><span class="live-dot-ping" style="background:var(--accent);"></span><span class="live-dot" style="width:8px;height:8px;background:var(--accent);"></span></span>
+          LIVE
+        </span>
+      </div>
+      ${(() => {
+        const sessions = S.activeSessions || [];
+        if (sessions.length === 0) return `
+        <div style="text-align:center;padding:3rem 1rem;border:1px dashed var(--border);border-radius:var(--radius-lg);">
+          <div style="font-size:36px;margin-bottom:12px;">🎯</div>
+          <div style="font-size:15px;font-weight:600;margin-bottom:6px;">No active sessions right now</div>
+          <div style="font-size:13px;color:var(--text3);">Candidates in the test will appear here live</div>
+        </div>`;
+        return sessions.map(sess => {
+          const elapsed = Math.floor((Date.now() - new Date(sess.started_at).getTime()) / 1000);
+          const remaining = Math.max(0, TOTAL_TIME - elapsed);
+          const pct = Math.round((remaining / TOTAL_TIME) * 100);
+          const barColor = remaining < 300 ? '#ff4757' : remaining < 600 ? '#ffb300' : '#00e676';
+          return `
+          <div class="active-session-card">
+            <div class="active-pulse"></div>
+            <div style="flex:1;min-width:0;">
+              <div style="font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${sess.name}</div>
+              <div style="font-size:12px;color:var(--text3);margin-top:2px;">${sess.dept} · ${sess.regno} · ${sess.college}</div>              <div style="margin-top:8px;">
+                <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text3);margin-bottom:4px;">
+                  <span>Time Remaining</span>
+                  <span style="color:${barColor};font-weight:700;">${fmtTime(remaining)}</span>
+                </div>
+                <div style="height:4px;background:var(--border);border-radius:2px;overflow:hidden;">
+                  <div style="height:100%;width:${pct}%;background:${barColor};border-radius:2px;transition:width 1s linear;"></div>
+                </div>
+              </div>
+            </div>
+            <div style="text-align:right;flex-shrink:0;">
+              <div style="font-size:11px;color:var(--text3);">In test for</div>
+              <div class="session-elapsed">${fmtTime(elapsed)}</div>
+            </div>
+          </div>`;
+        }).join('');
+      })()}
+      <div style="margin-top:1rem;padding:10px 14px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);font-size:12px;color:var(--text3);">
+        💡 Sessions auto-expire if no heartbeat for 20s (browser closed / submitted)
+      </div>
+    </div>
+    ` : S.hrTab === 'rankings' ? `
+    <div class="card">
+      <div class="section-header" style="margin-bottom:1rem;">
+        <div class="section-title" style="font-size:15px;">Candidate Rankings</div>
+        <div class="section-sub">Click candidate to view full profile</div>
+      </div>
+      <div style="margin-bottom:1rem;">
+        <input class="inp" id="searchInput" placeholder="🔍 Search by name, dept, reg no..." value="${S.hrSearch || ''}" style="margin:0;" autocomplete="off"/>
+      </div>
+      ${(() => {
+        const q = (S.hrSearch || '').toLowerCase().trim();
+        const filtered = q ? cleanSubs.filter(s =>
+          s.name.toLowerCase().includes(q) ||
+          s.dept.toLowerCase().includes(q) ||
+          s.regno.toLowerCase().includes(q) ||
+          (s.college || '').toLowerCase().includes(q)
+        ) : cleanSubs;
+        if (filtered.length === 0) return `<div style="text-align:center;padding:2rem;color:var(--text3);">${q ? 'No candidates match your search.' : 'No clean submissions yet'}</div>`;
+        return filtered.map((s, i) => {
+          const sc = calcScore(s);
+          return `<div class="candidate-row" data-student="${S.submissions.indexOf(s)}">
+            <span class="crank">${cleanSubs.indexOf(s) + 1}</span>
+            <div style="flex:1;">
+              <div class="cname">${s.name}</div>
+              <div style="font-size:12px;color:var(--text3);">${s.dept} · ${s.college}</div>
+            </div>
+            <span class="ctime">${fmtTime(s.time_taken)}</span>
+            <span class="cscore" style="color:var(--accent);">${sc}/${Q_COUNT}</span>
+            <span class="chip chip-green">Clean</span>
+          </div>`;
+        }).join('');
+      })()}
+    </div>
+    ` : S.hrTab === 'restricted' ? `
+    <div class="card" style="border-color:rgba(255,71,87,0.2);">
+      <div class="section-header" style="margin-bottom:1rem;">
+        <div class="section-title" style="font-size:15px;color:var(--danger);">🚫 Restricted Candidates</div>
+        <div class="section-sub">Disqualified due to integrity violations — data permanently retained</div>
+      </div>
+      ${restrictedSubs.length === 0 ? `<div style="text-align:center;padding:2rem;color:var(--text3);">No violations detected 🎉</div>` : ''}
+      ${restrictedSubs.map((s, i) => {
+        const sc = calcScore(s);
+        const reason = s.blocked ? 'Disqualified' : s.tab_switches > 0 ? `Tab: ${s.tab_switches}x` : `Copy: ${s.copy_attempts}x`;
+        return `<div class="restricted-row" style="cursor:pointer;" data-student="${S.submissions.indexOf(s)}">
+          <div style="flex:1;">
+            <div style="font-size:15px;font-weight:500;">${s.name}</div>
+            <div style="font-size:12px;color:var(--text3);">${s.dept} · ${s.regno}</div>
+          </div>
+          <div style="text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
+            <span class="chip chip-red">${reason}</span>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <span style="font-size:12px;color:var(--text3);">${sc}/${Q_COUNT}</span>
+              <span class="badge badge-restricted">⚠️ Restricted</span>
+            </div>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>
+    ` : S.hrTab === 'completed' ? `
+    <div class="card">
+      <div class="section-header" style="margin-bottom:1rem;">
+        <div class="section-title" style="font-size:15px;">✅ All Completed Candidates</div>
+        <div class="section-sub">Every candidate who attempted the test — including restricted ones</div>
+      </div>
+      <div style="margin-bottom:1rem;">
+        <input class="inp" id="searchInput" placeholder="🔍 Search by name, dept, reg no..." value="${S.hrSearch || ''}" style="margin:0;" autocomplete="off"/>
+      </div>
+      ${(() => {
+        const q = (S.hrSearch || '').toLowerCase().trim();
+        const allAttempted = [...subs].sort((a,b) => calcScore(b) - calcScore(a) || (a.time_taken - b.time_taken));
+        const filtered = q ? allAttempted.filter(s =>
+          s.name.toLowerCase().includes(q) ||
+          s.dept.toLowerCase().includes(q) ||
+          s.regno.toLowerCase().includes(q) ||
+          (s.college || '').toLowerCase().includes(q)
+        ) : allAttempted;
+        if (filtered.length === 0) return `<div style="text-align:center;padding:2rem;color:var(--text3);">${q ? 'No candidates match your search.' : 'No submissions yet.'}</div>`;
+        return filtered.map((s, i) => {
+          const sc = calcScore(s);
+          const isRestricted = s.blocked || s.tab_switches > 0 || s.copy_attempts > 0 || s.isMalpractice;
+          const statusLabel = isRestricted ? '⚠️ Restricted' : '✅ Completed';
+          const statusBg = isRestricted ? 'rgba(255,77,109,0.12)' : 'rgba(0,230,163,0.12)';
+          const statusColor = isRestricted ? '#ff4d6d' : '#00e6a3';
+          const scoreColor = isRestricted ? 'var(--danger)' : 'var(--accent)';
+          return `<div class="candidate-row" data-student="${S.submissions.indexOf(s)}">
+            <span class="crank">${i + 1}</span>
+            <div style="flex:1;">
+              <div class="cname">${s.name}</div>
+              <div style="font-size:12px;color:var(--text3);">${s.dept} · ${s.college}</div>
+            </div>
+            <span class="ctime">${fmtTime(s.time_taken)}</span>
+            <span class="cscore" style="color:${scoreColor};">${sc}/${Q_COUNT}</span>
+            <span class="badge" style="background:${statusBg};color:${statusColor};font-size:10px;padding:3px 8px;">${statusLabel}</span>
+          </div>`;
+        }).join('');
+      })()}
+    </div>
+    ` : `
+    <div class="card" style="border-color:rgba(255,71,87,0.3);">
+      <div class="section-header" style="margin-bottom:1.5rem;">
+        <div class="section-title" style="font-size:15px;color:var(--danger);">🗑️ Clear Data</div>
+        <div class="section-sub">Permanently delete test submissions</div>
+      </div>
+
+      <div style="margin-bottom:1.5rem;">
+        <div class="lbl">Clear by Date</div>
+        <div style="display:flex;gap:10px;align-items:center;margin-top:8px;">
+          <input type="date" class="inp" id="clearDatePicker" style="flex:1;margin:0;" value="${new Date().toISOString().split('T')[0]}"/>
+          <button class="btn btn-danger btn-sm" id="clearDateBtn" style="white-space:nowrap;">Clear Date</button>
+        </div>
+        <div style="font-size:12px;color:var(--text3);margin-top:8px;">⚠️ Deletes all submissions for the selected date only</div>
+      </div>
+
+      <div style="border-top:1px solid var(--border);padding-top:1.5rem;">
+        <div class="lbl" style="color:var(--danger);">Danger Zone</div>
+        <div style="background:rgba(255,71,87,0.07);border:1px solid rgba(255,71,87,0.2);border-radius:var(--radius-sm);padding:1rem;margin-top:8px;">
+          <div style="font-size:14px;font-weight:600;margin-bottom:6px;">Clear All Data</div>
+          <div style="font-size:12px;color:var(--text3);margin-bottom:12px;">Deletes ALL submissions, malpractice logs, and registered candidates permanently. Cannot be undone!</div>
+          <button class="btn btn-danger" id="clearAllBtn">🗑️ Clear All Data</button>
+        </div>
+      </div>
+    </div>
+    `}
+  </div>`;
+}
+
+// ============================================================
+// STUDENT DETAIL
+// ============================================================
+function studentHTML() {
+  const s = S.selectedStudent;
+  if (!s) return '';
+  const sc = calcScore(s), bd = breakdown(s);
+  const pct = Math.round((sc / Q_COUNT) * 100);
+  const grade = gradeTag(pct);
+  const isFlag = s.blocked || s.tab_switches > 0 || s.copy_attempts > 0;
+  const barColors = { easy: '#00e676', medium: '#ffb300', hard: '#ff4757' };
+  const events = s.malpracticeEvents || [];
+
+  return `
+  <div class="fade-in">
+    <span class="back-link" id="backToHR">← Back to dashboard</span>
+
+    <div style="background:linear-gradient(135deg,#0a1628,#0d2040);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem;margin-bottom:1rem;text-align:center;">
+      <div style="font-size:12px;color:rgba(255,255,255,0.4);margin-bottom:6px;letter-spacing:0.06em;text-transform:uppercase;">${s.dept} · ${s.college}${s.college_name ? ' · 🏛️ ' + s.college_name : ''}</div>
+      <div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:700;color:#fff;">${s.name}</div>
+      <div style="font-size:12px;color:rgba(255,255,255,0.4);margin-top:4px;">Reg: ${s.regno} &nbsp;·&nbsp; Date: ${s.test_date || ''}</div>
+    </div>
+
+    <div class="metrics metrics-3" style="margin-bottom:1rem;">
+      <div class="metric-box">
+        <div class="metric-label">Score</div>
+        <div class="metric-value" style="color:var(--accent);">${sc}/${Q_COUNT}</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-label">Percentage</div>
+        <div class="metric-value">${pct}%</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-label">Time</div>
+        <div class="metric-value" style="font-size:18px;">${fmtTime(s.time_taken)}</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;">
+        <span style="font-size:13px;color:var(--text3);">Grade</span>
+        <span class="badge" style="background:${grade.bg};color:${grade.color};font-size:13px;padding:5px 14px;">${grade.label}</span>
+      </div>
+      <div style="font-size:12px;color:var(--text3);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:1rem;">Level Breakdown</div>
+      ${bd.map(b => `
+        <div class="level-bar-wrap">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <span class="badge badge-${b.level}">${b.level}</span>
+            <span style="font-size:13px;font-weight:500;">${b.correct}/${b.total} correct</span>
+          </div>
+          <div class="level-bar-bg">
+            <div class="level-bar-fill" style="width:${b.total ? Math.round((b.correct / b.total) * 100) : 0}%;background:${barColors[b.level]};"></div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="card ${isFlag ? 'border-danger' : ''}" style="${isFlag ? 'border-color:rgba(255,71,87,0.2);' : ''}">
+      <div style="font-size:12px;color:var(--text3);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:1rem;">Integrity Report</div>
+      <div class="integrity-row">
+        <span class="integrity-label">Status</span>
+        <span class="chip ${isFlag ? 'chip-red' : 'chip-green'}">${isFlag ? '⚠ Flagged' : '✓ Clean'}</span>
+      </div>
+      <div class="integrity-row">
+        <span class="integrity-label">Tab Switches</span>
+        <span style="font-size:14px;font-weight:700;color:${s.tab_switches > 0 ? 'var(--danger)' : 'var(--success)'};">${s.tab_switches}</span>
+      </div>
+      <div class="integrity-row">
+        <span class="integrity-label">Copy Attempts</span>
+        <span style="font-size:14px;font-weight:700;color:${s.copy_attempts > 0 ? 'var(--danger)' : 'var(--success)'};">${s.copy_attempts}</span>
+      </div>
+      <div class="integrity-row">
+        <span class="integrity-label">Disqualified</span>
+        <span style="font-size:14px;font-weight:700;color:${s.blocked ? 'var(--danger)' : 'var(--success)'};">${s.blocked ? 'Yes' : 'No'}</span>
+      </div>
+
+      ${events.length > 0 ? `
+      <div style="margin-top:1rem;">
+        <div style="font-size:11px;font-weight:700;color:var(--danger);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:10px;">📋 Incident Log</div>
+        ${events.map((ev, i) => {
+          const evTime = new Date(ev.occurred_at).toLocaleTimeString('en-IN', { hour12: true });
+          const reason = ev.event_type === 'tab_switch' ? 'Tab Switch / Window Change'
+                       : ev.event_type === 'copy_attempt' ? 'Copy / Cut Attempt'
+                       : ev.event_type === 'screenshot_attempt' ? '📸 Screenshot Attempt'
+                       : ev.event_type;
+          return `<div style="display:flex;align-items:flex-start;gap:10px;padding:10px 12px;background:rgba(255,77,109,0.07);border:1px solid rgba(255,77,109,0.15);border-radius:8px;margin-bottom:6px;">
+            <span style="background:rgba(255,77,109,0.2);color:var(--danger);font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;flex-shrink:0;">#${i+1}</span>
+            <div style="flex:1;">
+              <div style="font-size:13px;font-weight:600;color:var(--danger);">${reason}</div>
+              <div style="font-size:12px;color:var(--text3);margin-top:3px;">
+                Q.No: <strong style="color:var(--text2);">${ev.question_no || 'N/A'}</strong>
+                &nbsp;·&nbsp; Time: <strong style="color:var(--text2);">${evTime}</strong>
+              </div>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>` : ''}
+    </div>
+
+    <button class="print-btn" id="printStudentBtn">🖨️ Print / Save PDF for ${s.name}</button>
+
+    <!-- Hidden Print Area -->
+    <div id="printArea" style="display:none;"></div>
+  </div>`;
+}
+
+// ============================================================
+// EVENTS
+// ============================================================
+function attachEvents() {
+  const $ = id => document.getElementById(id);
+
+  // Ripple effect on all buttons
+  document.querySelectorAll('.btn').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      const r = document.createElement('span');
+      r.className = 'ripple';
+      const rect = btn.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      r.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX-rect.left-size/2}px;top:${e.clientY-rect.top-size/2}px;`;
+      btn.appendChild(r);
+      setTimeout(() => r.remove(), 600);
+    });
+  });
+
+  // Landing inputs
+  const fn = $('f_name'); if (fn) fn.addEventListener('input', e => { S.candidate.name = e.target.value; });
+  const fd = $('f_dept'); if (fd) fd.addEventListener('input', e => { S.candidate.dept = e.target.value; });
+  const fc = $('f_college'); if (fc) fc.addEventListener('input', e => { S.candidate.college = e.target.value; });
+  const fr = $('f_regno'); if (fr) fr.addEventListener('input', e => { S.candidate.regno = e.target.value; });
+
+  // Start button
+  const sb = $('startBtn');
+  if (sb) sb.addEventListener('click', async () => {
+    const c = S.candidate;
+    if (!c.name.trim() || !c.dept.trim() || !c.college.trim() || !c.regno.trim()) {
+      alert('Please fill all fields'); return;
+    }
+
+    sb.disabled = true;
+    sb.innerHTML = '<span style="display:flex;align-items:center;justify-content:center;gap:8px;">Checking... ⏳</span>';
+
+    // Check via backend
+    const already = await isCandidateRegistered(c.name, c.regno);
+    if (already) {
+      sb.disabled = false;
+      sb.innerHTML = '<span style="display:flex;align-items:center;justify-content:center;gap:8px;">Start Test <span style="font-size:18px;">→</span></span>';
+      const re = $('reg_error');
+      if (re) { re.style.display = 'block'; re.textContent = '✗ Already registered. Contact Admin if this is an error.'; }
+      $('f_name') && ($('f_name').classList.add('error'));
+      $('f_regno') && ($('f_regno').classList.add('error'));
+      return;
+    }
+
+    // Register candidate
+    await saveRegisteredCandidate(c.name, c.regno);
+
+    // Register active session in backend
+    await registerActiveSession(c);
+    S._heartbeatInterval = setInterval(heartbeatSession, 8000);
+
+    // Pick questions
+    S.questions = selectQuestions();
+    S.screen = 'test';
+    S.timeLeft = TOTAL_TIME;
+    S.answers = {};
+    S.currentQ = 0;
+    S.tabSwitches = 0;
+    S.copyAttempts = 0;
+    S.blocked = false;
+    S._submitting = false;
+    S.timeExpired = false;
+    S.malpracticeLog = [];
+    render();
+    startTimer();
+    document.addEventListener('visibilitychange', handleVis);
+    document.addEventListener('keydown', handleKeydown);
+    window.addEventListener('blur', handleBlur);
+    document.addEventListener('copy', handleCopy);
+    document.addEventListener('cut', handleCopy);
+  });
+
+  // Admin Login link
+  const hlb = $('hrLoginBtn'); if (hlb) hlb.addEventListener('click', () => { S.screen = 'hrlogin'; render(); });
+
+  // HR form
+  const he = $('hrEmail'); if (he) he.addEventListener('input', e => { S.hrEmail = e.target.value; });
+  const hp = $('hrPass'); if (hp) hp.addEventListener('input', e => { S.hrPass = e.target.value; });
+  const hs = $('hrSubmitBtn');
+  if (hs) hs.addEventListener('click', async () => {
+    hs.disabled = true;
+    hs.textContent = 'Logging in...';
+    const r = await api('POST', '/auth/login', { email: S.hrEmail, password: S.hrPass });
+    if (r.ok) {
+      setToken(r.data.token);
+      S.hrError = '';
+      S.screen = 'hr';
+      S.hrTab = 'live';
+      // Load submissions from backend
+      const sub = await api('GET', '/submissions');
+      if (sub.ok) S.submissions = sub.data.submissions || [];
+      // Load college name
+      const cn = await api('GET', '/settings/college');
+      if (cn.ok) S.collegeName = cn.data.collegeName || '';
+      render();
+    } else {
+      S.hrError = r.data.error || 'Invalid email or password';
+      hs.disabled = false;
+      hs.textContent = 'Login to Dashboard';
+      render();
+    }
+  });
+
+  // Back / Logout
+  const bl = $('backToLanding'); if (bl) bl.addEventListener('click', () => { clearInterval(S.lbRefreshInterval); S.screen = 'landing'; render(); });
+  const lo = $('hrLogout'); if (lo) lo.addEventListener('click', () => { clearInterval(S.lbRefreshInterval); clearToken(); S.hrEmail = ''; S.hrPass = ''; S.screen = 'landing'; render(); });
+  const bhr = $('backToHR'); if (bhr) bhr.addEventListener('click', () => { S.screen = 'hr'; render(); });
+
+  // College Name setter
+  const scn = $('saveCollegeName');
+  if (scn) scn.addEventListener('click', async () => {
+    const val = ($('collegeNameInput') || {value:''}).value.trim();
+    if (!val) { alert('Please enter a college name'); return; }
+    const r = await api('POST', '/settings/college', { collegeName: val });
+    if (r.ok) { S.collegeName = val; render(); }
+    else alert('Failed to save college name');
+  });
+
+  // Download Report (ZIP from backend)
+  const drb = $('downloadReportBtn');
+  if (drb) drb.addEventListener('click', async () => {
+    const dateVal = ($('reportDateInput') || {value: new Date().toISOString().split('T')[0]}).value;
+    if (!dateVal) { alert('Please select a date'); return; }
+    drb.disabled = true;
+    drb.textContent = '⏳ Generating ZIP...';
+    try {
+      const res = await fetch(`${API_BASE}/report/download?date=${dateVal}`, {
+        headers: { 'Authorization': 'Bearer ' + getToken() }
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        alert(err.error || 'No submissions found for that date');
+        drb.disabled = false;
+        drb.innerHTML = '⬇ Download ZIP Report';
+        return;
+      }
+      const blob = await res.blob();
+      const url  = URL.createObjectURL(blob);
+      const a    = document.createElement('a');
+      a.href = url; a.download = `UCET_Report_${dateVal}.zip`;
+      document.body.appendChild(a); a.click();
+      document.body.removeChild(a); URL.revokeObjectURL(url);
+    } catch(e) { alert('Download failed — is the backend running?'); }
+    drb.disabled = false;
+    drb.innerHTML = '⬇ Download ZIP Report';
+  });
+
+  // Search input (Rankings tab)
+  const si = $('searchInput');
+  if (si) {
+    si.addEventListener('input', e => { S.hrSearch = e.target.value; render(); });
+    // keep focus after re-render
+    si.focus();
+    si.setSelectionRange(si.value.length, si.value.length);
+  }
+
+  // HR Tabs
+  const tabL = $('tabLive');
+  if (tabL) tabL.addEventListener('click', () => { S.hrTab = 'live'; S.hrSearch = ''; render(); });
+  const tabAct = $('tabActive');
+  if (tabAct) tabAct.addEventListener('click', () => { S.hrTab = 'active'; S.hrSearch = ''; render(); });
+  const tabR = $('tabRankings');
+  if (tabR) tabR.addEventListener('click', () => { S.hrTab = 'rankings'; S.hrSearch = ''; render(); });
+  const tabRes = $('tabRestricted');
+  if (tabRes) tabRes.addEventListener('click', () => { S.hrTab = 'restricted'; S.hrSearch = ''; render(); });
+  const tabComp = $('tabCompleted');
+  if (tabComp) tabComp.addEventListener('click', () => { S.hrTab = 'completed'; S.hrSearch = ''; render(); });
+  const tabClr = $('tabClearData');
+  if (tabClr) tabClr.addEventListener('click', () => { S.hrTab = 'cleardata'; S.hrSearch = ''; render(); });
+
+  // Clear by date button
+  const clearDateBtn = $('clearDateBtn');
+  if (clearDateBtn) clearDateBtn.addEventListener('click', async () => {
+    const dateVal = $('clearDatePicker') ? $('clearDatePicker').value : '';
+    if (!dateVal) { alert('Please select a date'); return; }
+    if (!confirm(`Delete ALL submissions for ${dateVal}? This cannot be undone!`)) return;
+    clearDateBtn.disabled = true;
+    clearDateBtn.textContent = 'Clearing...';
+    const r = await api('DELETE', '/submissions/clear', { date: dateVal });
+    if (r.ok) {
+      alert(`✅ Data for ${dateVal} cleared successfully!`);
+      const sub = await api('GET', '/submissions');
+      if (sub.ok) S.submissions = sub.data.submissions || [];
+      render();
+    } else {
+      alert('Failed to clear: ' + (r.data?.error || 'Unknown error'));
+      clearDateBtn.disabled = false;
+      clearDateBtn.textContent = 'Clear Date';
+    }
+  });
+
+  // Clear all data button
+  const clearAllBtn = $('clearAllBtn');
+  if (clearAllBtn) clearAllBtn.addEventListener('click', async () => {
+    if (!confirm('⚠️ Delete ALL data permanently? This includes ALL submissions, malpractice logs, and registered candidates!')) return;
+    if (!confirm('Are you 100% sure? This CANNOT be undone!')) return;
+    clearAllBtn.disabled = true;
+    clearAllBtn.textContent = 'Clearing...';
+    const r = await api('DELETE', '/submissions/clear-all', {});
+    if (r.ok) {
+      alert('✅ All data cleared successfully!');
+      S.submissions = [];
+      render();
+    } else {
+      alert('Failed: ' + (r.data?.error || 'Unknown error'));
+      clearAllBtn.disabled = false;
+      clearAllBtn.textContent = '🗑️ Clear All Data';
+    }
+  });
+
+  // Auto-refresh leaderboard & active sessions every 5s
+  if (S.screen === 'hr') {
+    clearInterval(S.lbRefreshInterval);
+    let countdown = 5;
+    S.lbRefreshInterval = setInterval(async () => {
+      countdown--;
+      const bar = document.getElementById('lbRefillBar');
+      if (bar) bar.style.width = ((countdown / 5) * 100) + '%';
+      if (countdown <= 0) {
+        countdown = 5;
+        // Pull fresh data from backend
+        const sub = await api('GET', '/submissions');
+        if (sub.ok) S.submissions = sub.data.submissions || [];
+        // Refresh active sessions
+        S.activeSessions = await getActiveSessions();
+        render();
+      }
+    }, 1000);
+  } else {
+    clearInterval(S.lbRefreshInterval);
+  }
+
+  // Print individual student report
+  const psb = $('printStudentBtn');
+  if (psb) psb.addEventListener('click', () => {
+    const s = S.selectedStudent;
+    if (!s) return;
+    const qs = s.questions || [];
+    const sc = calcScore(s);
+    const pct = Math.round((sc / Q_COUNT) * 100);
+    const gradeInfo = gradeTag(pct);
+    const isFlag = s.blocked || s.tabSwitches > 0 || s.copyAttempts > 0;
+    const bd = breakdown(s);
+
+    const printHTML = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>Report – ${s.name}</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'DM Sans',sans-serif;background:#f0f4f8;color:#1a2030;padding:0;}
+  .header{background:linear-gradient(135deg,#07090f,#0d1117,#131a24);color:#fff;padding:2rem 2.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+  .brand{font-family:'Syne',sans-serif;font-size:12px;letter-spacing:0.15em;text-transform:uppercase;color:#00c2ff;margin-bottom:6px;}
+  .stu-name{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;}
+  .stu-meta{font-size:13px;color:rgba(255,255,255,0.5);margin-top:4px;}
+  .score-hero{text-align:right;}
+  .score-big{font-family:'Syne',sans-serif;font-size:48px;font-weight:800;color:${pct>=70?'#00e676':pct>=40?'#ffb300':'#ff4757'};line-height:1;}
+  .score-pct{font-size:14px;color:rgba(255,255,255,0.5);margin-top:4px;}
+  .grade-pill{display:inline-block;margin-top:8px;padding:4px 16px;border-radius:20px;font-size:12px;font-weight:700;background:rgba(255,255,255,0.1);color:#fff;}
+  .body{max-width:900px;margin:0 auto;padding:1.5rem;}
+  .info-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#dde3ec;border:1px solid #dde3ec;border-radius:12px;overflow:hidden;margin-bottom:1.5rem;}
+  .info-cell{background:#fff;padding:1rem;text-align:center;}
+  .info-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#8fa3c0;margin-bottom:4px;}
+  .info-val{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:#0d1117;}
+  .section{background:#fff;border-radius:12px;margin-bottom:1.5rem;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,0.06);}
+  .section-hd{padding:1rem 1.5rem;background:#f7f9fc;border-bottom:1px solid #e2e8f0;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#6b7e96;}
+  .breakdown-row{display:flex;align-items:center;gap:16px;padding:12px 1.5rem;border-bottom:1px solid #f0f4f8;}
+  .breakdown-row:last-child{border-bottom:none;}
+  .lv-pill{font-size:11px;font-weight:700;padding:3px 10px;border-radius:8px;min-width:60px;text-align:center;}
+  .lv-easy{background:#d4f7e4;color:#007a4d;}
+  .lv-medium{background:#fff3cd;color:#856404;}
+  .lv-hard{background:#fde8e8;color:#c0392b;}
+  .bar-bg{flex:1;height:8px;background:#e9eef5;border-radius:4px;overflow:hidden;}
+  .bar-fill{height:100%;border-radius:4px;}
+  .integrity-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:#dde3ec;}
+  .int-cell{background:#fff;padding:1rem 1.5rem;display:flex;justify-content:space-between;align-items:center;}
+  .int-lbl{font-size:13px;color:#6b7e96;}
+  .int-val{font-size:15px;font-weight:700;}
+  .q-table{width:100%;border-collapse:collapse;}
+  .q-table th{background:#f7f9fc;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#6b7e96;padding:10px 14px;text-align:left;border-bottom:2px solid #e2e8f0;}
+  .q-table td{padding:9px 14px;border-bottom:1px solid #e9eef5;font-size:12px;vertical-align:top;}
+  .q-table tr:last-child td{border-bottom:none;}
+  .ans-pill{display:inline-block;padding:2px 10px;border-radius:10px;font-size:11px;font-weight:600;}
+  .correct{background:#d4f7e4;color:#007a4d;}
+  .wrong{background:#fde8e8;color:#c0392b;}
+  .skip{background:#f0f0f0;color:#888;}
+  .badge-easy{background:#d4f7e4;color:#007a4d;padding:2px 7px;border-radius:6px;font-size:10px;font-weight:600;}
+  .badge-medium{background:#fff3cd;color:#856404;padding:2px 7px;border-radius:6px;font-size:10px;font-weight:600;}
+  .badge-hard{background:#fde8e8;color:#c0392b;padding:2px 7px;border-radius:6px;font-size:10px;font-weight:600;}
+  .footer{text-align:center;padding:1.5rem;font-size:11px;color:#8fa3c0;border-top:1px solid #dde3ec;background:#fff;}
+  @media print{body{background:#fff;}@page{margin:1cm;size:A4;}}
+</style>
+</head>
+<body>
+<div class="header">
+  <div>
+    <div class="brand">UCET · Individual Report</div>
+    <div class="stu-name">${s.name}</div>
+    <div class="stu-meta">${s.dept} &nbsp;·&nbsp; ${s.college} &nbsp;·&nbsp; Reg: ${s.regno}</div>
+    <div class="stu-meta" style="margin-top:6px;">Date: ${s.date || 'N/A'} &nbsp;·&nbsp; ${isFlag ? '⚠ Flagged' : '✓ Clean'}</div>
+  </div>
+  <div class="score-hero">
+    <div class="score-big">${sc}<span style="font-size:20px;font-weight:400;opacity:0.4;">/${Q_COUNT}</span></div>
+    <div class="score-pct">${pct}%</div>
+    <div class="grade-pill">${gradeInfo.label}</div>
+  </div>
+</div>
+<div class="body">
+  <div class="info-grid">
+    <div class="info-cell"><div class="info-lbl">Score</div><div class="info-val">${sc}/${Q_COUNT}</div></div>
+    <div class="info-cell"><div class="info-lbl">Percentage</div><div class="info-val">${pct}%</div></div>
+    <div class="info-cell"><div class="info-lbl">Time Taken</div><div class="info-val" style="font-size:16px;">${Math.floor(s.timeTaken/60)}m ${s.timeTaken%60}s</div></div>
+    <div class="info-cell"><div class="info-lbl">Status</div><div class="info-val" style="font-size:14px;color:${isFlag?'#c0392b':'#007a4d'};">${isFlag?'⚠️ Restricted':'✅ Completed'}</div></div>
+  </div>
+
+  <div class="section">
+    <div class="section-hd">Level Breakdown</div>
+    ${bd.map(b => {
+      const bPct = b.total ? Math.round((b.correct/b.total)*100) : 0;
+      const bColor = bPct>=70?'#00e676':bPct>=40?'#ffb300':'#ff4757';
+      return `<div class="breakdown-row">
+        <span class="lv-pill lv-${b.level}">${b.level}</span>
+        <div class="bar-bg"><div class="bar-fill" style="width:${bPct}%;background:${bColor};"></div></div>
+        <span style="font-size:13px;font-weight:600;min-width:80px;text-align:right;">${b.correct}/${b.total} correct</span>
+        <span style="font-size:13px;color:#6b7e96;min-width:36px;text-align:right;">${bPct}%</span>
+      </div>`;
+    }).join('')}
+  </div>
+
+  <div class="section">
+    <div class="section-hd">Integrity Report</div>
+    <div class="integrity-grid">
+      <div class="int-cell"><span class="int-lbl">Tab Switches</span><span class="int-val" style="color:${s.tabSwitches>0?'#c0392b':'#007a4d'};">${s.tabSwitches}</span></div>
+      <div class="int-cell"><span class="int-lbl">Copy Attempts</span><span class="int-val" style="color:${s.copyAttempts>0?'#c0392b':'#007a4d'};">${s.copyAttempts}</span></div>
+      <div class="int-cell"><span class="int-lbl">Disqualified</span><span class="int-val" style="color:${s.blocked?'#c0392b':'#007a4d'};">${s.blocked?'Yes':'No'}</span></div>
+      <div class="int-cell"><span class="int-lbl">Overall Status</span><span class="int-val" style="color:${isFlag?'#c0392b':'#007a4d'};">${isFlag?'⚠ Flagged':'✓ Clean'}</span></div>
+    </div>
+  </div>
+
+  ${qs.length > 0 ? `
+  <div class="section">
+    <div class="section-hd">Question-by-Question Analysis</div>
+    <table class="q-table">
+      <thead><tr>
+        <th style="width:32px;">#</th>
+        <th>Question</th>
+        <th style="width:65px;">Level</th>
+        <th style="width:110px;">Your Answer</th>
+        <th style="width:110px;">Correct Answer</th>
+        <th style="width:60px;">Result</th>
+      </tr></thead>
+      <tbody>
+        ${qs.map((q, qi) => {
+          const sel = s.answers[qi];
+          const isCorrect = sel === q.ans;
+          const isSkipped = sel === undefined;
+          const selText = isSkipped ? '—' : (q.opts[sel] || '?');
+          const corrText = q.opts[q.ans];
+          const cls = isSkipped ? 'skip' : isCorrect ? 'correct' : 'wrong';
+          const lbl = isSkipped ? 'Skip' : isCorrect ? '✓' : '✗';
+          return `<tr>
+            <td style="font-weight:700;color:#8fa3c0;">${qi+1}</td>
+            <td style="line-height:1.5;max-width:260px;">${q.q}</td>
+            <td><span class="badge-${q.level}">${q.level}</span></td>
+            <td><span class="ans-pill ${cls}">${selText}</span></td>
+            <td style="color:#007a4d;font-weight:600;">${corrText}</td>
+            <td><span class="ans-pill ${cls}">${lbl}</span></td>
+          </tr>`;
+        }).join('')}
+      </tbody>
+    </table>
+  </div>` : ''}
+</div>
+<div class="footer">Generated by UCET &nbsp;·&nbsp; ${new Date().toLocaleString('en-IN')} &nbsp;·&nbsp; ${s.name} &nbsp;·&nbsp; ${s.college}</div>
+</body></html>`;
+
+    // Open print window
+    const win = window.open('', '_blank', 'width=1000,height=800');
+    win.document.write(printHTML);
+    win.document.close();
+    win.onload = () => { win.focus(); win.print(); };
+  });
+
+  // Answer options
+  document.querySelectorAll('.opt-btn[data-opt]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (S.timeExpired) return;
+      S.answers[S.currentQ] = parseInt(btn.dataset.opt);
+      render();
+    });
+  });
+
+  // Prev/Next
+  const nb = $('nextBtn'); if (nb) nb.addEventListener('click', () => { S.currentQ = Math.min(S.currentQ + 1, Q_COUNT - 1); render(); });
+  const pb = $('prevBtn'); if (pb) pb.addEventListener('click', () => { S.currentQ = Math.max(S.currentQ - 1, 0); render(); });
+
+  // Submit
+  const sub = $('submitBtn');
+  if (sub) sub.addEventListener('click', () => {
+    if (!S.timeExpired && !confirm('Submit test? You cannot change answers after this.')) return;
+    finishTest();
+  });
+
+  // Candidate rows (HR dashboard)
+  document.querySelectorAll('.candidate-row[data-student], .feed-card[data-student]').forEach(row => {
+    row.addEventListener('click', () => {
+      S.selectedStudent = S.submissions[parseInt(row.dataset.student)];
+      S.screen = 'student'; render();
+    });
+  });
+
+  // Restricted candidate click-to-view (no delete)
+  document.querySelectorAll('.restricted-row[data-student]').forEach(row => {
+    row.addEventListener('click', () => {
+      S.selectedStudent = S.submissions[parseInt(row.dataset.student)];
+      S.screen = 'student'; render();
+    });
+  });
+}
+
+// ============================================================
+// TIMER & ANTI-CHEAT
+// ============================================================
+function startTimer() {
+  S.timerInterval = setInterval(() => {
+    S.timeLeft--;
+    const fill = document.getElementById('tFill');
+    if (fill) {
+      fill.style.width = (S.timeLeft / TOTAL_TIME * 100) + '%';
+      if (S.timeLeft < 300) fill.style.background = 'linear-gradient(90deg,#ff4d6d,#c0392b)';
+      else if (S.timeLeft < 600) fill.style.background = 'linear-gradient(90deg,#facc15,#f59e0b)';
+      else fill.style.background = 'linear-gradient(135deg,#00c2ff,#7b5cf5)';
+    }
+    const timerEl = document.querySelector('.timer-display');
+    if (timerEl) {
+      timerEl.textContent = `⏱ ${fmtTime(S.timeLeft)}`;
+      timerEl.style.color = S.timeLeft < 300 ? 'var(--danger)' : S.timeLeft < 600 ? 'var(--warn)' : 'var(--accent)';
+    }
+    if (S.timeLeft <= 0) {
+      clearInterval(S.timerInterval);
+      S.timeExpired = true;
+      S.timeTaken = TOTAL_TIME;
+      render();
+    }
+  }, 1000);
+}
+
+async function doBlock() {
+  if (S.screen === 'blocked' || S._submitting) return;
+  S._submitting = true;
+  clearInterval(S.timerInterval);
+  clearInterval(S._heartbeatInterval);
+  S.timeTaken = TOTAL_TIME - S.timeLeft;
+
+  // Log this malpractice event with timestamp and current question number
+  S.malpracticeLog.push({
+    type: S._lastMalpracticeType || 'unknown',
+    questionNo: S.currentQ + 1,
+    occurredAt: new Date().toISOString()
+  });
+
+  const score = S.questions.filter((q, i) => S.answers[i] === q.ans).length;
+
+  await api('POST', '/submissions', {
+    name: S.candidate.name, dept: S.candidate.dept,
+    college: S.candidate.college, regno: S.candidate.regno,
+    collegeName: S.collegeName,
+    answers: S.answers,
+    questions: S.questions,
+    score, total: Q_COUNT,
+    timeTaken: S.timeTaken,
+    tabSwitches: S.tabSwitches,
+    copyAttempts: S.copyAttempts,
+    blocked: true,
+    isMalpractice: true,
+    status: 'restricted',
+    testDate: new Date().toISOString().split('T')[0],
+    malpracticeEvents: S.malpracticeLog,
+    sessionId: S._sessionId
+  });
+
+  await removeActiveSession();
+  S.screen = 'blocked';
+  document.removeEventListener('visibilitychange', handleVis);
+  document.removeEventListener('keydown', handleKeydown);
+  window.removeEventListener('blur', handleBlur);
+  document.removeEventListener('copy', handleCopy);
+  document.removeEventListener('cut', handleCopy);
+  render();
+}
+
+async function finishTest() {
+  if (S.screen === 'blocked' || S._submitting) return;
+  S._submitting = true;
+  clearInterval(S.timerInterval);
+  clearInterval(S._heartbeatInterval);
+  if (!S.timeExpired) S.timeTaken = TOTAL_TIME - S.timeLeft;
+  S.lastSubmittedName = S.candidate.name;
+
+  const score = S.questions.filter((q, i) => S.answers[i] === q.ans).length;
+
+  await api('POST', '/submissions', {
+    name: S.candidate.name, dept: S.candidate.dept,
+    college: S.candidate.college, regno: S.candidate.regno,
+    collegeName: S.collegeName,
+    answers: S.answers,
+    questions: S.questions,
+    score, total: Q_COUNT,
+    timeTaken: S.timeTaken,
+    tabSwitches: S.tabSwitches,
+    copyAttempts: S.copyAttempts,
+    blocked: false,
+    isMalpractice: false,
+    status: 'completed',
+    testDate: new Date().toISOString().split('T')[0],
+    malpracticeEvents: S.malpracticeLog,
+    sessionId: S._sessionId
+  });
+
+  await removeActiveSession();
+  S.screen = 'finished';
+  document.removeEventListener('visibilitychange', handleVis);
+  document.removeEventListener('keydown', handleKeydown);
+  window.removeEventListener('blur', handleBlur);
+  document.removeEventListener('copy', handleCopy);
+  document.removeEventListener('cut', handleCopy);
+  render();
+}
+
+function handleVis() {
+  if (document.hidden && S.screen === 'test') {
+    S.tabSwitches++;
+    S._lastMalpracticeType = 'tab_switch';
+    doBlock();
+  }
+}
+
+// ── Screenshot Detection ─────────────────────────────────────
+function handleKeydown(e) {
+  if (S.screen !== 'test') return;
+
+  // Windows: PrintScreen, Snipping Tool shortcuts
+  const isPrintScreen = e.key === 'PrintScreen';
+  const isSnip = (e.metaKey || e.ctrlKey) && e.shiftKey && (e.key === 'S' || e.key === 's');
+  const isWinSnip = e.key === 'PrintScreen' || (e.ctrlKey && e.key === 'PrintScreen');
+  // Mac: Cmd+Shift+3, Cmd+Shift+4, Cmd+Shift+5
+  const isMacShot = e.metaKey && e.shiftKey && ['3','4','5'].includes(e.key);
+
+  if (isPrintScreen || isSnip || isWinSnip || isMacShot) {
+    e.preventDefault();
+    S.tabSwitches++;
+    S._lastMalpracticeType = 'screenshot_attempt';
+    doBlock();
+  }
+}
+
+// ── Window Blur (phone/app switch) ───────────────────────────
+function handleBlur() {
+  if (S.screen !== 'test') return;
+  S.tabSwitches++;
+  S._lastMalpracticeType = 'tab_switch';
+  doBlock();
+}
+
+function handleCopy(e) {
+  if (S.screen === 'test') {
+    e.preventDefault();
+    S.copyAttempts++;
+    S._lastMalpracticeType = 'copy_attempt';
+    doBlock();
+  }
+}
+
+// ============================================================
+// REPORT GENERATOR
+// ============================================================
+function generateReport(dateStr) {
+  const subs = S.submissions.filter(s => s.date === dateStr);
+  if (subs.length === 0) {
+    alert(`No submissions found for ${dateStr}. Only submissions made after this update track dates.`);
+    return;
+  }
+
+  const collegeName = (subs[0] && subs[0].collegeName) || S.collegeName || 'UCET Test';
+  const formattedDate = new Date(dateStr + 'T00:00:00').toLocaleDateString('en-IN', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+
+  let html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>Test Report – ${collegeName} – ${dateStr}</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'DM Sans',sans-serif;background:#f0f4f8;color:#1a2030;padding:0;}
+  .page-header{background:linear-gradient(135deg,#07090f,#0d1117,#131a24);color:#fff;padding:2.5rem 3rem;text-align:center;}
+  .page-header .brand{font-family:'Syne',sans-serif;font-size:13px;letter-spacing:0.15em;text-transform:uppercase;color:#00c2ff;margin-bottom:8px;}
+  .page-header h1{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;margin-bottom:6px;}
+  .page-header .sub{font-size:14px;color:rgba(255,255,255,0.5);}
+  .page-header .college-tag{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:8px 20px;background:rgba(0,194,255,0.12);border:1px solid rgba(0,194,255,0.25);border-radius:20px;font-size:15px;font-weight:600;color:#00c2ff;}
+  .summary-bar{display:flex;gap:1px;background:#dde3ec;border-bottom:1px solid #c8d0dc;}
+  .summary-stat{flex:1;background:#fff;padding:1.25rem;text-align:center;}
+  .summary-stat .lbl{font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#8fa3c0;margin-bottom:4px;}
+  .summary-stat .val{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:#0d1117;}
+  .container{max-width:1100px;margin:0 auto;padding:2rem 2rem 4rem;}
+  .student-section{background:#fff;border-radius:16px;margin-bottom:2rem;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,0.08);}
+  .student-header{padding:1.25rem 1.5rem;background:linear-gradient(135deg,#0a1628,#0d2040);color:#fff;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+  .student-header.restricted-header{background:linear-gradient(135deg,#2d0a0a,#400d0d);}
+  .student-name{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;}
+  .student-meta{font-size:13px;color:rgba(255,255,255,0.5);margin-top:2px;}
+  .student-score-badge{text-align:right;}
+  .score-big{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;line-height:1;}
+  .score-pct{font-size:13px;margin-top:2px;}
+  .q-table{width:100%;border-collapse:collapse;}
+  .q-table th{background:#f7f9fc;font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#6b7e96;padding:10px 14px;text-align:left;border-bottom:2px solid #e2e8f0;}
+  .q-table td{padding:10px 14px;border-bottom:1px solid #e9eef5;font-size:13px;vertical-align:top;}
+  .q-table tr:last-child td{border-bottom:none;}
+  .q-table tr:hover td{background:#fafbfd;}
+  .q-num{font-family:'Syne',sans-serif;font-weight:700;color:#8fa3c0;width:36px;}
+  .q-text{color:#1a2030;line-height:1.5;max-width:340px;}
+  .ans-cell{text-align:center;}
+  .ans-pill{display:inline-block;padding:3px 12px;border-radius:12px;font-size:12px;font-weight:600;}
+  .ans-correct{background:#d4f7e4;color:#00875a;}
+  .ans-wrong{background:#fde8e8;color:#c0392b;}
+  .ans-skip{background:#f0f0f0;color:#888;}
+  .correct-ans{color:#00875a;font-weight:600;}
+  .badge-easy{background:#d4f7e4;color:#007a4d;padding:2px 8px;border-radius:8px;font-size:11px;font-weight:600;}
+  .badge-medium{background:#fff3cd;color:#856404;padding:2px 8px;border-radius:8px;font-size:11px;font-weight:600;}
+  .badge-hard{background:#fde8e8;color:#c0392b;padding:2px 8px;border-radius:8px;font-size:11px;font-weight:600;}
+  .integrity-flag{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:10px;font-size:11px;font-weight:700;}
+  .flag-clean{background:#d4f7e4;color:#007a4d;}
+  .flag-warn{background:#fde8e8;color:#c0392b;}
+  .status-completed{background:#d4f7e4;color:#007a4d;padding:3px 10px;border-radius:10px;font-size:11px;font-weight:700;}
+  .status-restricted{background:#fde8e8;color:#c0392b;padding:3px 10px;border-radius:10px;font-size:11px;font-weight:700;}
+  .page-break{page-break-after:always;}
+  @media print{body{background:#fff;} .student-section{box-shadow:none;border:1px solid #dde3ec;} }
+</style>
+</head>
+<body>
+<div class="page-header">
+  <div class="brand">UCET · Test Report</div>
+  <h1>${collegeName}</h1>
+  <div class="sub">${formattedDate}</div>
+  <div class="college-tag">🏛️ ${collegeName}</div>
+</div>
+<div class="summary-bar">
+  <div class="summary-stat"><div class="lbl">Total Students</div><div class="val">${subs.length}</div></div>
+  <div class="summary-stat"><div class="lbl">Avg Score</div><div class="val">${subs.length ? Math.round(subs.reduce((a,s)=>a+calcScore(s),0)/subs.length) : 0}/${Q_COUNT}</div></div>
+  <div class="summary-stat"><div class="lbl">Avg %</div><div class="val">${subs.length ? Math.round(subs.reduce((a,s)=>a+Math.round((calcScore(s)/Q_COUNT)*100),0)/subs.length) : 0}%</div></div>
+  <div class="summary-stat"><div class="lbl">Restricted</div><div class="val" style="color:${subs.filter(s=>s.blocked||s.tabSwitches>0||s.copyAttempts>0||s.isMalpractice).length>0?'#c0392b':'#007a4d'};">${subs.filter(s=>s.blocked||s.tabSwitches>0||s.copyAttempts>0||s.isMalpractice).length}</div></div>
+  <div class="summary-stat"><div class="lbl">Pass Rate</div><div class="val">${subs.length ? Math.round((subs.filter(s=>calcScore(s)/Q_COUNT>=0.4).length/subs.length)*100) : 0}%</div></div>
+</div>
+<div class="container">`;
+
+  const sortedSubs = [...subs].sort((a,b) => calcScore(b) - calcScore(a) || a.timeTaken - b.timeTaken);
+  sortedSubs.forEach((s, si) => {
+    const qs = s.questions || ALL_QUESTIONS.slice(0, Q_COUNT);
+    const sc = calcScore(s);
+    const pct = Math.round((sc / Q_COUNT) * 100);
+    const isFlag = s.blocked || s.tabSwitches > 0 || s.copyAttempts > 0 || s.isMalpractice;
+    const gradeColor = pct >= 85 ? '#00c2ff' : pct >= 70 ? '#00e676' : pct >= 55 ? '#7b5cf5' : pct >= 40 ? '#ffb300' : '#ff4757';
+
+    html += `
+    <div class="student-section ${si < sortedSubs.length - 1 ? '' : ''}">
+      <div class="student-header ${isFlag ? 'restricted-header' : ''}">
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px;">
+            <div style="font-family:Syne,sans-serif;font-size:13px;font-weight:700;background:rgba(255,255,255,0.15);color:rgba(255,255,255,0.7);width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;">${si+1}</div>
+            <div class="student-name">${s.name}</div>
+            <span class="${isFlag ? 'status-restricted' : 'status-completed'}">${isFlag ? '⚠️ Restricted' : '✅ Completed'}</span>
+          </div>
+          <div class="student-meta">${s.dept} · ${s.college} · Reg: ${s.regno}</div>
+          <div style="margin-top:8px;font-size:12px;color:rgba(255,255,255,0.4);">
+            Tab Switches: <strong style="color:${s.tabSwitches>0?'#ff8a80':'#69f0ae'};">${s.tabSwitches}</strong> &nbsp;·&nbsp;
+            Copy Attempts: <strong style="color:${s.copyAttempts>0?'#ff8a80':'#69f0ae'};">${s.copyAttempts}</strong> &nbsp;·&nbsp;
+            Time Taken: <strong style="color:rgba(255,255,255,0.7);">${fmtTime(s.timeTaken)}</strong>
+            ${s.blocked ? '&nbsp;·&nbsp;<strong style="color:#ff8a80;">RESTRICTED</strong>' : ''}
+          </div>
+        </div>
+        <div class="student-score-badge">
+          <div class="score-big" style="color:${gradeColor};">${sc}<span style="font-size:16px;font-weight:400;color:rgba(255,255,255,0.4);">/${Q_COUNT}</span></div>
+          <div class="score-pct" style="color:${gradeColor};">${pct}%</div>
+        </div>
+      </div>
+      <table class="q-table">
+        <thead>
+          <tr>
+            <th style="width:36px;">#</th>
+            <th>Question</th>
+            <th style="width:80px;">Level</th>
+            <th style="width:90px;">Topic</th>
+            <th style="width:130px;">Selected Answer</th>
+            <th style="width:130px;">Correct Answer</th>
+            <th style="width:70px;">Result</th>
+          </tr>
+        </thead>
+        <tbody>`;
+
+    qs.forEach((q, qi) => {
+      const selected = s.answers[qi];
+      const isCorrect = selected === q.ans;
+      const isSkipped = selected === undefined;
+      const selectedText = isSkipped ? '—' : q.opts[selected];
+      const correctText = q.opts[q.ans];
+      const resultLabel = isSkipped ? 'Skipped' : isCorrect ? 'Correct' : 'Wrong';
+      const resultClass = isSkipped ? 'ans-skip' : isCorrect ? 'ans-correct' : 'ans-wrong';
+
+      html += `
+          <tr>
+            <td class="q-num">${qi + 1}</td>
+            <td class="q-text">${q.q}</td>
+            <td><span class="badge-${q.level}">${q.level}</span></td>
+            <td style="color:#6b7e96;">${q.topic}</td>
+            <td class="ans-cell"><span class="ans-pill ${resultClass}" style="text-align:left;display:block;">${selectedText}</span></td>
+            <td class="ans-cell"><span class="correct-ans" style="display:block;text-align:left;">${correctText}</span></td>
+            <td class="ans-cell"><span class="ans-pill ${resultClass}">${resultLabel}</span></td>
+          </tr>`;
+    });
+
+    html += `
+        </tbody>
+      </table>
+    </div>`;
+    if (si < sortedSubs.length - 1) html += `<div style="height:2rem;"></div>`;
+  });
+
+  html += `
+</div>
+<div style="text-align:center;padding:2rem;font-size:12px;color:#8fa3c0;border-top:1px solid #dde3ec;background:#fff;">
+  Generated by UCET · ${new Date().toLocaleString('en-IN')} · ${subs.length} student(s) · ${collegeName}
+</div>
+</body></html>`;
+
+  // Trigger download
+  const blob = new Blob([html], { type: 'text/html' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `UCET_Report_${collegeName.replace(/\s+/g,'_')}_${dateStr}.html`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+// ============================================================
+// INIT
+// ============================================================
+render();
+</script>
+</body>
+</html>
