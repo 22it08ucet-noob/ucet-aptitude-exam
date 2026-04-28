@@ -120,6 +120,7 @@ body::after{
   pointer-events:none;
 }
 @keyframes rippleAnim{to{transform:scale(4);opacity:0;}}
+@keyframes floatHeart{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
 
 .btn-primary{
   background:var(--grad);color:#fff;
@@ -834,7 +835,7 @@ const TOTAL_TIME = 30 * 60;
 const Q_COUNT    = 20;
 
 // ── Backend API base — change this to your server URL ──
-const API_BASE = 'https://ucet-aptitude-backend.onrender.com/api';
+const API_BASE = 'https://ucet-backend.onrender.com/api';
 
 // ============================================================
 // API HELPERS
@@ -878,6 +879,7 @@ let S = {
   recentUsedIds: JSON.parse(localStorage.getItem('im_recent_ids') || '[]'),
   _sessionId: null,
   _heartbeatInterval: null,
+  _sessionTickInterval: null,
 };
 
 // ── Load initial settings from backend ──
@@ -1073,6 +1075,14 @@ function landingHTML() {
         <div class="metric-value" style="font-size:18px;color:var(--accent3);">3</div>
       </div>
     </div>
+
+    <div style="text-align:center;margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--border);">
+      <span style="font-size:12px;color:var(--text3);letter-spacing:0.04em;">Behind the code —</span>
+      <a href="https://22it08ucet-noob.github.io/karthickraja-portfolio/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;margin-left:6px;display:inline-flex;align-items:center;gap:5px;">
+        <span style="font-size:12px;font-weight:700;letter-spacing:0.05em;font-family:'Syne',sans-serif;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">KARTHICK RAJA K</span>
+        <span style="display:inline-block;animation:floatHeart 1.8s ease-in-out infinite;">🖤</span>
+      </a>
+    </div>
   </div>`;
 }
 
@@ -1233,7 +1243,10 @@ function hrLoginHTML() {
       </div>
       <div class="inp-group">
         <label class="lbl">Password</label>
-        <input class="inp ${S.hrError ? 'error' : ''}" id="hrPass" type="password" placeholder="Password" value="${S.hrPass}"/>
+        <div style="position:relative;">
+          <input class="inp ${S.hrError ? 'error' : ''}" id="hrPass" type="password" placeholder="Password" value="${S.hrPass}" style="padding-right:44px;"/>
+          <button id="togglePassBtn" type="button" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--text3);font-size:16px;padding:0;line-height:1;" title="Show/hide password">👁</button>
+        </div>
       </div>
       ${S.hrError ? `<div class="alert alert-danger" style="margin-bottom:1rem;"><span>✗</span><span>${S.hrError}</span></div>` : ''}
       <button class="btn btn-primary" id="hrSubmitBtn">Login to Dashboard</button>
@@ -1264,6 +1277,7 @@ function hrHTML() {
       <div>
         <div class="logo-text" style="font-size:18px;">UCET</div>
         <div style="font-size:11px;color:var(--text3);letter-spacing:0.08em;text-transform:uppercase;margin-top:2px;">Admin Dashboard</div>
+        <div style="font-size:13px;color:var(--accent3);margin-top:6px;font-weight:500;">Hii UCET Admin 👋</div>
       </div>
       <button class="btn btn-secondary btn-sm" id="hrLogout">Logout</button>
     </div>
@@ -1274,6 +1288,7 @@ function hrHTML() {
       <div style="display:flex;gap:8px;align-items:center;">
         <input class="inp" id="collegeNameInput" placeholder="Enter college name (e.g. Ultra College)" value="${S.collegeName}" style="margin:0;flex:1;"/>
         <button class="btn btn-primary btn-sm" id="saveCollegeName" style="white-space:nowrap;">Set College</button>
+        ${S.collegeName ? `<button class="btn btn-secondary btn-sm" id="clearCollegeName" style="white-space:nowrap;color:var(--danger);border-color:rgba(255,71,87,0.3);">✕ Clear</button>` : ''}
       </div>
       ${S.collegeName ? `<div style="font-size:12px;color:var(--accent3);margin-top:8px;">✓ Active: <strong>${S.collegeName}</strong></div>` : ''}
     </div>
@@ -1387,10 +1402,13 @@ function hrHTML() {
           <div style="font-family:'Syne',sans-serif;font-size:15px;font-weight:700;">⏱️ Active Test Sessions</div>
           <div style="font-size:12px;color:var(--text3);margin-top:2px;">Candidates currently taking the test · Refreshes every 5s</div>
         </div>
-        <span class="lb-auto-badge">
-          <span class="live-dot-wrap" style="display:inline-block;width:8px;height:8px;"><span class="live-dot-ping" style="background:var(--accent);"></span><span class="live-dot" style="width:8px;height:8px;background:var(--accent);"></span></span>
-          LIVE
-        </span>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button class="btn btn-secondary btn-sm" id="refreshSessionsBtn" style="font-size:12px;padding:7px 14px;">🔄 Refresh</button>
+          <span class="lb-auto-badge">
+            <span class="live-dot-wrap" style="display:inline-block;width:8px;height:8px;"><span class="live-dot-ping" style="background:var(--accent);"></span><span class="live-dot" style="width:8px;height:8px;background:var(--accent);"></span></span>
+            LIVE
+          </span>
+        </div>
       </div>
       ${(() => {
         const sessions = S.activeSessions || [];
@@ -1406,23 +1424,23 @@ function hrHTML() {
           const pct = Math.round((remaining / TOTAL_TIME) * 100);
           const barColor = remaining < 300 ? '#ff4757' : remaining < 600 ? '#ffb300' : '#00e676';
           return `
-          <div class="active-session-card">
+          <div class="active-session-card" data-started="${new Date(sess.started_at).getTime()}">
             <div class="active-pulse"></div>
             <div style="flex:1;min-width:0;">
               <div style="font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${sess.name}</div>
               <div style="font-size:12px;color:var(--text3);margin-top:2px;">${sess.dept} · ${sess.regno} · ${sess.college}</div>              <div style="margin-top:8px;">
                 <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text3);margin-bottom:4px;">
                   <span>Time Remaining</span>
-                  <span style="color:${barColor};font-weight:700;">${fmtTime(remaining)}</span>
+                  <span class="sess-remaining" style="color:${barColor};font-weight:700;">${fmtTime(remaining)}</span>
                 </div>
                 <div style="height:4px;background:var(--border);border-radius:2px;overflow:hidden;">
-                  <div style="height:100%;width:${pct}%;background:${barColor};border-radius:2px;transition:width 1s linear;"></div>
+                  <div class="sess-bar" style="height:100%;width:${pct}%;background:${barColor};border-radius:2px;transition:width 1s linear;"></div>
                 </div>
               </div>
             </div>
             <div style="text-align:right;flex-shrink:0;">
               <div style="font-size:11px;color:var(--text3);">In test for</div>
-              <div class="session-elapsed">${fmtTime(elapsed)}</div>
+              <div class="session-elapsed sess-elapsed">${fmtTime(elapsed)}</div>
             </div>
           </div>`;
         }).join('');
@@ -1485,6 +1503,7 @@ function hrHTML() {
               <span style="font-size:12px;color:var(--text3);">${sc}/${Q_COUNT}</span>
               <span class="badge badge-restricted">⚠️ Restricted</span>
             </div>
+            <button class="btn btn-sm unrestrict-btn" data-id="${s.id}" style="margin-top:4px;background:rgba(0,230,163,0.1);color:var(--accent3);border:1px solid rgba(0,230,163,0.3);font-size:11px;padding:5px 10px;" onclick="event.stopPropagation();">✓ Unrestrict</button>
           </div>
         </div>`;
       }).join('')}
@@ -1742,9 +1761,26 @@ function attachEvents() {
   // Admin Login link
   const hlb = $('hrLoginBtn'); if (hlb) hlb.addEventListener('click', () => { S.screen = 'hrlogin'; render(); });
 
-  // HR form
+  // Password show/hide toggle
+  const tpb = $('togglePassBtn');
+  if (tpb) tpb.addEventListener('click', () => {
+    const hp2 = $('hrPass');
+    if (!hp2) return;
+    hp2.type = hp2.type === 'password' ? 'text' : 'password';
+    tpb.textContent = hp2.type === 'password' ? '👁' : '🙈';
+  });
+
+  // Enter key on email/password → trigger login
   const he = $('hrEmail'); if (he) he.addEventListener('input', e => { S.hrEmail = e.target.value; });
-  const hp = $('hrPass'); if (hp) hp.addEventListener('input', e => { S.hrPass = e.target.value; });
+  const hp = $('hrPass');
+  if (hp) {
+    hp.addEventListener('input', e => { S.hrPass = e.target.value; });
+    hp.addEventListener('keydown', e => { if (e.key === 'Enter') { const hs2 = $('hrSubmitBtn'); if (hs2) hs2.click(); } });
+  }
+  const heEl = $('hrEmail');
+  if (heEl) heEl.addEventListener('keydown', e => { if (e.key === 'Enter') { const hp3 = $('hrPass'); if (hp3) hp3.focus(); } });
+
+  // HR form submit
   const hs = $('hrSubmitBtn');
   if (hs) hs.addEventListener('click', async () => {
     hs.disabled = true;
@@ -1771,8 +1807,8 @@ function attachEvents() {
   });
 
   // Back / Logout
-  const bl = $('backToLanding'); if (bl) bl.addEventListener('click', () => { clearInterval(S.lbRefreshInterval); S.screen = 'landing'; render(); });
-  const lo = $('hrLogout'); if (lo) lo.addEventListener('click', () => { clearInterval(S.lbRefreshInterval); clearToken(); S.hrEmail = ''; S.hrPass = ''; S.screen = 'landing'; render(); });
+  const bl = $('backToLanding'); if (bl) bl.addEventListener('click', () => { clearInterval(S.lbRefreshInterval); clearInterval(S._sessionTickInterval); S.screen = 'landing'; render(); });
+  const lo = $('hrLogout'); if (lo) lo.addEventListener('click', () => { clearInterval(S.lbRefreshInterval); clearInterval(S._sessionTickInterval); clearToken(); S.hrEmail = ''; S.hrPass = ''; S.screen = 'landing'; render(); });
   const bhr = $('backToHR'); if (bhr) bhr.addEventListener('click', () => { S.screen = 'hr'; render(); });
 
   // College Name setter
@@ -1783,6 +1819,15 @@ function attachEvents() {
     const r = await api('POST', '/settings/college', { collegeName: val });
     if (r.ok) { S.collegeName = val; render(); }
     else alert('Failed to save college name');
+  });
+
+  // Clear college name
+  const ccn = $('clearCollegeName');
+  if (ccn) ccn.addEventListener('click', async () => {
+    if (!confirm('Clear the college name?')) return;
+    const r = await api('POST', '/settings/college', { collegeName: '' });
+    if (r.ok) { S.collegeName = ''; render(); }
+    else alert('Failed to clear college name');
   });
 
   // Download Report (ZIP from backend)
@@ -1876,6 +1921,67 @@ function attachEvents() {
       clearAllBtn.textContent = '🗑️ Clear All Data';
     }
   });
+
+  // Unrestrict buttons in Restricted tab
+  document.querySelectorAll('.unrestrict-btn[data-id]').forEach(btn => {
+    btn.addEventListener('click', async (e) => {
+      e.stopPropagation();
+      const id = btn.dataset.id;
+      const subIdx = S.submissions.findIndex(s => String(s.id) === String(id));
+      const subName = subIdx >= 0 ? S.submissions[subIdx].name : 'this candidate';
+      if (!confirm(`Unrestrict ${subName}? This will mark them as completed.`)) return;
+      btn.disabled = true;
+      btn.textContent = '⏳ Updating...';
+      const r = await api('PATCH', `/submissions/${id}/malpractice`, { isMalpractice: false });
+      if (r.ok) {
+        // Update local state
+        if (subIdx >= 0) {
+          S.submissions[subIdx].blocked = false;
+          S.submissions[subIdx].is_malpractice = 0;
+          S.submissions[subIdx].isMalpractice = false;
+          S.submissions[subIdx].status = 'completed';
+          S.submissions[subIdx].tab_switches = 0;
+          S.submissions[subIdx].copy_attempts = 0;
+        }
+        render();
+      } else {
+        alert('Failed to unrestrict: ' + (r.data?.error || 'Unknown error'));
+        btn.disabled = false;
+        btn.textContent = '✓ Unrestrict';
+      }
+    });
+  });
+
+  // Manual refresh for Active Sessions tab
+  const rsb = $('refreshSessionsBtn');
+  if (rsb) rsb.addEventListener('click', async () => {
+    rsb.disabled = true;
+    rsb.textContent = '⏳ Loading...';
+    S.activeSessions = await getActiveSessions();
+    render();
+  });
+
+  // Live tick for active session timers (every second, no re-render)
+  if (S.hrTab === 'active') {
+    if (S._sessionTickInterval) clearInterval(S._sessionTickInterval);
+    S._sessionTickInterval = setInterval(() => {
+      document.querySelectorAll('.active-session-card[data-started]').forEach(card => {
+        const startedAt = parseInt(card.dataset.started);
+        const elapsed = Math.floor((Date.now() - startedAt) / 1000);
+        const remaining = Math.max(0, TOTAL_TIME - elapsed);
+        const pct = Math.round((remaining / TOTAL_TIME) * 100);
+        const barColor = remaining < 300 ? '#ff4757' : remaining < 600 ? '#ffb300' : '#00e676';
+        const elEl = card.querySelector('.sess-elapsed');
+        const remEl = card.querySelector('.sess-remaining');
+        const barEl = card.querySelector('.sess-bar');
+        if (elEl) elEl.textContent = fmtTime(elapsed);
+        if (remEl) { remEl.textContent = fmtTime(remaining); remEl.style.color = barColor; }
+        if (barEl) { barEl.style.width = pct + '%'; barEl.style.background = barColor; }
+      });
+    }, 1000);
+  } else {
+    if (S._sessionTickInterval) { clearInterval(S._sessionTickInterval); S._sessionTickInterval = null; }
+  }
 
   // Auto-refresh leaderboard & active sessions every 5s
   if (S.screen === 'hr') {
